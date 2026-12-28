@@ -1,22 +1,27 @@
-SABARIMALA YATRA EXPENSE TRACKER – VIEW & SHARE (FIXED)
+SABARIMALA EXPENSE TRACKER – GOOGLE DRIVE RESTORE UPDATE
 
-This package fixes a JavaScript syntax error that stopped the app script from running.
-The service worker cache version was also increased to v2 so installed PWAs can fetch the corrected app files.
+This package adds a Restore from Google Drive button to the existing app.
+It keeps the existing localStorage key (sabarimala_simple_v1), so existing
+browser data is not deliberately cleared or reset.
 
-View tab:
-- Member-wise: choose a member and view their contributions and transactions.
-- Category-wise: choose a category and view its total and transactions.
-- All expenses: view all transactions.
-- Send as text: opens the device share menu when supported.
-- WhatsApp: opens WhatsApp with the message prefilled.
-- Download .txt: downloads a plain text report.
+GITHUB PAGES UPDATE
+1. Unzip this package on your computer.
+2. Open your GitHub repository: Sabarimala-Expense-Tracker.
+3. Upload/replace the files in the repository root with ALL files from this
+   folder: index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png.
+4. Commit the changes and wait for the Pages deployment to finish.
+5. Open the app URL. If an old version appears, refresh the page; on iPhone,
+   close the installed web app and reopen it after the site has updated.
 
-Update:
-1. Download and extract this ZIP.
-2. Upload all five files to the root of your GitHub Pages repository, replacing existing files:
-   index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png.
-3. Commit and wait for GitHub Pages deployment.
-4. On iPhone, open the published website in Safari while online once. Close the installed app completely and reopen it.
-5. If it still shows the old version, remove the home-screen shortcut and add it again from Safari.
+GOOGLE DRIVE RESTORE
+1. Open Reports > Google Drive backup.
+2. Enter the same OAuth Client ID already configured for this app if it is
+   not already filled in.
+3. Click Connect Google Drive and sign in with the Google account that holds
+   the backup. If OAuth is in Testing mode, use an account listed as a test user.
+4. Click Restore from Google Drive.
+5. Confirm the backup date. Restoring replaces the current data on this device.
 
-Keep a JSON backup before updating. Existing app data uses the same local storage key and should remain on the same device/browser.
+The app looks for sabarimala-yatra-backup.json created by this app. The Google
+Drive access token is temporary; reconnect after a page reload if needed.
+Always keep a separate JSON download as a safety copy.

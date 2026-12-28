@@ -15,7 +15,7 @@
 <div class="card"><h3>Google Drive backup</h3>
 <p class="muted">Connect your Google account once. You can then back up manually, and the app can update the backup automatically whenever you save a new expense.</p>
 <label>Google OAuth Client ID</label><input id="googleClientId" placeholder="Paste your Google OAuth Client ID">
-<div class="row" style="margin-top:10px"><button id="connectDrive">Connect Google Drive</button><button id="driveBackup" class="secondary" disabled>Back up now</button><button id="disconnectDrive" class="secondary">Disconnect</button></div>
+<div class="row" style="margin-top:10px"><button id="connectDrive">Connect Google Drive</button><button id="driveBackup" class="secondary" disabled>Back up now</button><button id="driveRestore" class="secondary" disabled>Restore from Google Drive</button><button id="disconnectDrive" class="secondary">Disconnect</button></div>
 <p id="driveStatus" class="muted" style="margin-top:10px">Google Drive is not connected.</p>
 <p class="muted">The backup is saved as <b>sabarimala-yatra-backup.json</b> in your Google Drive. Automatic backup runs after a new expense is saved while Google Drive access is active.</p>
 </div></section>
@@ -48,6 +48,7 @@ function driveStatus(msg){$("driveStatus").textContent=msg}
 function setDriveConnected(connected){
   driveReady=connected;
   $("driveBackup").disabled=!connected;
+  $("driveRestore").disabled=!connected;
   $("connectDrive").textContent=connected?"Reconnect Google Drive":"Connect Google Drive";
 }
 function initGoogleAuth(){
@@ -93,6 +94,26 @@ async function uploadDriveBackup(){
   }
   driveStatus("Last backup to Google Drive: "+new Date().toLocaleString()+".");
   return result;
+}
+async function restoreDriveBackup(){
+  if(!driveToken)throw new Error("Connect Google Drive first.");
+  driveStatus("Searching Google Drive for your Sabarimala backup...");
+  const q=encodeURIComponent("name='"+DRIVE_FILE_NAME+"' and trashed=false");
+  const found=await driveRequest("https://www.googleapis.com/drive/v3/files?q="+q+"&spaces=drive&orderBy=modifiedTime desc&fields=files(id,name,modifiedTime,size)");
+  const file=found.files?.[0];
+  if(!file){driveStatus("No Sabarimala backup file was found in this Google account.");alert("No Sabarimala backup was found in this Google Drive account.");return}
+  const response=await fetch("https://www.googleapis.com/drive/v3/files/"+encodeURIComponent(file.id)+"?alt=media",{headers:{Authorization:"Bearer "+driveToken}});
+  if(!response.ok){const msg=await response.text();throw new Error("Could not download Drive backup ("+response.status+"): "+msg.slice(0,180))}
+  const restored=JSON.parse(await response.text());
+  if(!restored||!Array.isArray(restored.members)||!Array.isArray(restored.expenses))throw new Error("The Drive file is not a valid Sabarimala backup.");
+  if(!Array.isArray(restored.advances))restored.advances=[];
+  if(!Array.isArray(restored.settlements))restored.settlements=[];
+  const when=file.modifiedTime?new Date(file.modifiedTime).toLocaleString():"unknown date";
+  if(!confirm("Restore the Google Drive backup last modified "+when+"? This will replace the data currently stored on this device. Download a JSON backup first if you want to keep the current data.")){driveStatus("Restore cancelled. Current device data was not changed.");return}
+  db=restored;
+  save();
+  driveStatus("Google Drive backup restored successfully ("+when+").");
+  alert("Google Drive backup restored successfully.");
 }
 async function automaticDriveBackup(){
   if(!autoBackupEnabled||!driveToken)return;
@@ -144,7 +165,7 @@ $("payer").innerHTML=db.members.map(m=>`<option value="${m.id}">${esc(m.name)}</
 $("memberSummary").innerHTML=db.members.length?`<div style="overflow:auto"><table><thead><tr><th>Member (select)</th><th>Paid</th><th>Share</th><th>Net</th></tr></thead><tbody>${db.members.map(m=>{let paid=total(db.expenses.filter(e=>e.payer===m.id)),adv=memberAdvance(m.id),bal=paid+adv-share;return `<tr onclick="showMemberContributions('${m.id}')" style="cursor:pointer"><td><button class="secondary" style="padding:5px 8px">${esc(m.name)}</button></td><td>${fmt(paid+adv)}</td><td>${fmt(share)}</td><td style="color:${bal>=0?'#246b45':'#a43d32'};font-weight:650">${bal>=0?'+':'−'}${fmt(Math.abs(bal))}</td></tr>`}).join("")}</tbody></table></div><p class="muted">Select a member's name to see only the expenses paid by that member. Paid = total contributed; Share = equal share; Net = amount to receive (+) or pay (−).</p>`:'<div class="empty">Add members to begin.</div>';
 if(window.selectedMemberId && db.members.some(m=>m.id===window.selectedMemberId)) showMemberContributions(window.selectedMemberId);
 let cats=group(db.expenses,"category");$("categorySummary").innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row" style="margin:9px 0"><span>${esc(k)}</span><b style="text-align:right">${fmt(v)}</b></div>`).join("")||'<div class="empty">No expenses yet.</div>';
-const transfers=settlementTransfers();$("settlement").innerHTML=db.members.map(m=>{let paid=total(db.expenses.filter(e=>e.payer===m.id)),adv=memberAdvance(m.id),bal=paid+adv-share;return `<div class="row" style="border-bottom:1px solid #eee;padding:9px 0"><span>${esc(m.name)} <small class="muted">(expenses ${fmt(paid)} + advance ${fmt(adv)})</small></span><span style="text-align:right">${bal>=0?"To receive ":"Owes "}${fmt(Math.abs(bal))}</span></div>`}).join("")||'<div class="empty">No members yet.</div>';if(transfers.length)$("settlement").innerHTML+=`<h4>Suggested payments</h4><p class="muted">Mark each transfer after the payment is completed.</p>${transfers.map(t=>{const key=settlementKey(t),safeKey=encodeURIComponent(key).replace(/'/g,"%27"),paid=db.settlements.some(x=>x.key===key&&x.paid);return `<div class="row" style="padding:8px 0;border-bottom:1px solid #eee"><span>${esc(t.from)} pays <b>${esc(t.to)}</b> ${fmt(t.amount)}</span><button class="${paid?'secondary':' '}" onclick="toggleSettlement(decodeURIComponent('${safeKey}'))">${paid?'Paid ✓':'Mark paid'}</button></div>`}).join("")}`;else if(db.members.length)$("settlement").innerHTML+=total(db.advances)>0?"<p class=muted>No transfer is currently suggested. Please reconcile the advance pool before closing the trip accounts.</p>":"<p class=muted>All members are settled.</p>";
+const transfers=settlementTransfers();$("settlement").innerHTML=`<p class="muted">Advance contributions are counted toward each member’s share. The collected advance pool is shown separately; expenses paid from that pool should be recorded against the common fund if you want the remaining cash balance to be exact.</p><p><b>Total advance collected: ${fmt(total(db.advances))}</b></p>`+db.members.map(m=>{let paid=total(db.expenses.filter(e=>e.payer===m.id)),adv=memberAdvance(m.id),bal=paid+adv-share;return `<div class="row" style="border-bottom:1px solid #eee;padding:9px 0"><span>${esc(m.name)} <small class="muted">(expenses ${fmt(paid)} + advance ${fmt(adv)})</small></span><span style="text-align:right">${bal>=0?"To receive ":"Owes "}${fmt(Math.abs(bal))}</span></div>`}).join("")||'<div class="empty">No members yet.</div>';if(transfers.length)$("settlement").innerHTML+=`<h4>Suggested payments</h4><p class="muted">Mark each transfer after the payment is completed.</p>${transfers.map(t=>{const key=settlementKey(t),safeKey=encodeURIComponent(key).replace(/'/g,"%27"),paid=db.settlements.some(x=>x.key===key&&x.paid);return `<div class="row" style="padding:8px 0;border-bottom:1px solid #eee"><span>${esc(t.from)} pays <b>${esc(t.to)}</b> ${fmt(t.amount)}</span><button class="${paid?'secondary':' '}" onclick="toggleSettlement(decodeURIComponent('${safeKey}'))">${paid?'Paid ✓':'Mark paid'}</button></div>`}).join("")}`;else if(db.members.length)$("settlement").innerHTML+="<p class=muted>All members are settled.</p>";
 $("memberList").innerHTML=db.members.map(m=>`<div class="row" style="padding:9px 0;border-bottom:1px solid #eee"><span>${esc(m.name)}</span><button class="danger" style="flex:0 0 auto" onclick="removeMember('${m.id}')">Remove</button></div>`).join("")||'<div class="empty">No members added.</div>';
 $("advanceMember").innerHTML=db.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("")||'<option value="">Add members first</option>';$("advanceSummary").innerHTML=db.advances.length?`<p><b>Total advances: ${fmt(total(db.advances))}</b></p><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Member</th><th>Amount</th><th>Remarks</th><th></th></tr></thead><tbody>${db.advances.map(a=>`<tr><td>${esc(a.date)}</td><td>${esc(db.members.find(m=>m.id===a.member)?.name||"Unknown")}</td><td>${fmt(a.amount)}</td><td>${esc(a.remarks||"")}</td><td><button class="secondary" onclick="editAdvance('${a.id}')">Edit</button> <button class="danger" onclick="removeAdvance('${a.id}')">×</button></td></tr>`).join("")}</tbody></table></div>`:"<p class=muted>No advances recorded.</p>";
 let items=group(db.expenses,"item");$("itemReport").innerHTML=Object.entries(items).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row" style="padding:7px 0;border-bottom:1px solid #eee"><span>${esc(k)}</span><b style="text-align:right">${fmt(v)}</b></div>`).join("")||'<div class="empty">No items yet.</div>';
@@ -205,7 +226,7 @@ function showMemberContributions(memberId){
   $("memberDetail").innerHTML=`<div class="row" style="margin-bottom:10px"><div><small class="muted">Total contributed</small><h2 style="margin:4px 0">${fmt(paid)}</h2></div><div><small class="muted">Number of expenses</small><h2 style="margin:4px 0">${entries.length}</h2></div></div><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Expense</th><th>Category</th><th>Amount</th></tr></thead><tbody>${entries.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.item)}${e.remarks?'<br><small class="muted">'+esc(e.remarks)+'</small>':''}</td><td>${esc(e.category)}</td><td>${fmt(e.amount)}</td></tr>`).join("")||'<tr><td colspan="4">This member has not paid any expenses yet.</td></tr>'}</tbody></table></div>`;
 }
 function removeExpense(id){if(confirm("Delete this expense?")){db.expenses=db.expenses.filter(e=>e.id!==id);save()}}
-function removeMember(id){if(db.expenses.some(e=>e.payer===id))return alert("This member has expenses. Keep the member to preserve the payment report.");if(confirm("Remove member?")){db.members=db.members.filter(m=>m.id!==id);save()}}
+function removeMember(id){if(db.expenses.some(e=>e.payer===id)||db.advances.some(a=>a.member===id))return alert("This member has expenses or advances. Keep the member to preserve the payment and settlement report.");if(confirm("Remove member?")){db.members=db.members.filter(m=>m.id!==id);save()}}
 function download(name,content,type){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
 $("backup").onclick=()=>download("sabarimala-backup.json",JSON.stringify(db,null,2),"application/json");
 $("csv").onclick=()=>{let rows=[["Date","Expense","Category","Paid by","Amount","Remarks"],...db.expenses.map(e=>[e.date,e.item,e.category,db.members.find(m=>m.id===e.payer)?.name||"",e.amount,e.remarks||""])];download("sabarimala-expenses.csv",rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv")};
@@ -247,6 +268,7 @@ $("addMember").onclick=addMember;$("addExpense").onclick=addExpense;$("cancelEdi
 $("googleClientId").value=localStorage.getItem("sabarimala_google_client_id")||"";
 $("connectDrive").onclick=()=>{if(initGoogleAuth())tokenClient.requestAccessToken({prompt:"consent"})};
 $("driveBackup").onclick=async()=>{try{await uploadDriveBackup();alert("Google Drive backup completed.")}catch(err){driveStatus(err.message);alert(err.message)}};
+$("driveRestore").onclick=async()=>{try{await restoreDriveBackup()}catch(err){driveStatus("Restore failed: "+err.message);alert("Restore failed: "+err.message)}};
 $("disconnectDrive").onclick=()=>{if(driveToken&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(driveToken,()=>{});driveToken=null;autoBackupEnabled=false;setDriveConnected(false);driveStatus("Disconnected. Your local data is unchanged.")};
 $("category").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");$("date").value=new Date().toISOString().slice(0,10);render();
 if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
