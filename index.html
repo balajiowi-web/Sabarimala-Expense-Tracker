@@ -30,17 +30,13 @@
 <p class="muted">The backup is saved as <b>sabarimala-yatra-backup.json</b> in your Google Drive. Every saved entry is queued locally. It uploads immediately when online and Google Drive is connected, or automatically when internet returns while the app remains open. If Google asks you to reconnect, tap Reconnect Google Drive; pending changes are retained.</p>
 </div></section>
 <section id="view" class="tab hidden">
-<div class="card"><h2>View expenses</h2><p class="muted">Choose what you want to review and share.</p>
-<div class="row"><button class="secondary viewMode active" data-view="membersView">Member-wise</button><button class="secondary viewMode" data-view="categoriesView">Category-wise</button><button class="secondary viewMode" data-view="allView">All expenses</button></div>
+<div class="card"><h2>View expenses</h2><p class="muted">Tap any member, category or expense name to see all matching transactions. Expense names are matched without case sensitivity.</p>
+<div id="viewAllSummary"></div>
+<div class="row" style="margin-top:12px"><button id="shareAllExpenses">Send as text</button><button id="whatsappAllExpenses" class="secondary">WhatsApp</button><button id="downloadAllExpenses" class="secondary">Download .txt</button><button id="clearFilters" class="secondary">Show all expenses</button></div>
 </div>
-<div id="membersView" class="viewPanel">
-  <div class="card"><h3>Member contributions</h3><label>Select member</label><select id="viewMember"></select><div id="viewMemberSummary"></div><div class="row" style="margin-top:12px"><button id="shareViewMember">Send as text</button><button id="whatsappViewMember" class="secondary">WhatsApp</button><button id="downloadViewMember" class="secondary">Download .txt</button></div></div>
-</div>
-<div id="categoriesView" class="viewPanel hidden">
-  <div class="card"><h3>Category expenses</h3><label>Select category</label><select id="viewCategory"></select><div id="viewCategorySummary"></div><div class="row" style="margin-top:12px"><button id="shareViewCategory">Send as text</button><button id="whatsappViewCategory" class="secondary">WhatsApp</button><button id="downloadViewCategory" class="secondary">Download .txt</button></div></div>
-</div>
-<div id="allView" class="viewPanel hidden">
-  <div class="card"><h3>All expenses</h3><div class="filters"><div><label>Search expense</label><input id="filterText" type="search" placeholder="Search name or remarks"></div><div><label>From date</label><input id="filterFrom" type="date"></div><div><label>To date</label><input id="filterTo" type="date"></div><div><label>Member</label><select id="filterMember"><option value="">All members</option></select></div><div><label>Category</label><select id="filterCategory"><option value="">All categories</option></select></div></div><button id="clearFilters" class="secondary">Clear filters</button><div id="viewAllSummary"></div><div class="row" style="margin-top:12px"><button id="shareAllExpenses">Send as text</button><button id="whatsappAllExpenses" class="secondary">WhatsApp</button><button id="downloadAllExpenses" class="secondary">Download .txt</button></div></div>
+<div id="viewCompatibility" hidden>
+<input id="filterText"><input id="filterFrom"><input id="filterTo"><select id="filterMember"><option value="">All members</option></select><select id="filterCategory"><option value="">All categories</option></select>
+<select id="viewMember"></select><select id="viewCategory"></select><div id="viewMemberSummary"></div><div id="viewCategorySummary"></div>
 </div>
 </section>
 <section id="settlement" class="tab hidden">
@@ -239,6 +235,15 @@ function inferQuickCategory(description){
   for(const [category,pattern] of rules)if(pattern.test(text))return category;
   return "Miscellaneous";
 }
+// Automatically classify petrol/fuel expenses as Travel, regardless of capitalization.
+function autoCategoryForExpenseItem(item){
+  const text=String(item||"").normalize("NFKC").trim().toLowerCase();
+  return /\b(petrol|diesel|fuel)\b/.test(text)?"Travel":null;
+}
+function applyAutoExpenseCategory(){
+  const category=autoCategoryForExpenseItem($("item").value);
+  if(category)$("category").value=category;
+}
 // Match member names independent of word order, with partial-word and small-typo tolerance.
 function localDateISO(date=new Date()){
   const y=date.getFullYear(),m=String(date.getMonth()+1).padStart(2,"0"),d=String(date.getDate()).padStart(2,"0");
@@ -345,6 +350,7 @@ function quickAddExpense(){
 }
 async function addExpense(){
   const payer=$("payer").value,item=$("item").value.trim(),amount=Number($("amount").value),date=$("date").value||localDateISO();
+  applyAutoExpenseCategory();
   if(!db.members.length)return alert("Add members first.");
   if(!item||!(amount>0)||!Number.isFinite(amount))return alert("Enter an expense name and valid amount.");
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return alert("Enter a valid date.");
@@ -612,14 +618,14 @@ function renderViewPanels(){
   const m=db.members.find(x=>x.id===selectedMember);
   const mentries=db.expenses.filter(e=>!selectedMember||e.payer===selectedMember).sort((a,b)=>b.date.localeCompare(a.date));
   const memberLabel=m?m.name:"All Members";
-  const memberRows=mentries.map(e=>`<tr><td>${esc(e.date)}</td><td><button class="member-link" type="button" onclick="filterViewByExpenseItem(decodeURIComponent('${encodeURIComponent(e.item||"")}'))">${esc(e.item)}</button>${e.remarks?'<br><small class="muted">'+esc(e.remarks)+'</small>':''}</td><td>${esc(e.category||"Miscellaneous")}</td><td>${m?"":(db.members.some(x=>x.id===e.payer)?`<button class="member-link" type="button" onclick="selectViewMember('${e.payer}')">${esc(db.members.find(x=>x.id===e.payer).name)}</button>`:"Unknown")}</td><td>${fmt(e.amount)}</td><td>${e.receipt?`<a href="${e.receipt}" target="_blank" rel="noopener">View</a>`:"—"}</td></tr>`).join("");
+  const memberRows=mentries.map(e=>`<tr><td>${esc(e.date)}</td><td><button class="member-link" type="button" onclick="filterViewByExpenseItem(decodeURIComponent('${encodeURIComponent(e.item||"")}'))">${esc(e.item)}</button>${e.remarks?'<br><small class="muted">'+esc(e.remarks)+'</small>':''}</td><td>${esc(e.category||"Miscellaneous")}</td><td>${m?"":(db.members.some(x=>x.id===e.payer)?`<button class="member-link" type="button" onclick="filterViewByMember('${e.payer}')">${esc(db.members.find(x=>x.id===e.payer).name)}</button>`:"Unknown")}</td><td>${fmt(e.amount)}</td><td>${e.receipt?`<a href="${e.receipt}" target="_blank" rel="noopener">View</a>`:"—"}</td></tr>`).join("");
   const memberCols=m?5:6;
   $("viewMemberSummary").innerHTML=`<p><b>${esc(memberLabel)}</b> · ${mentries.length} expenses · Total: <b>${fmt(total(mentries))}</b></p><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Expense details</th><th>Category</th>${m?"":"<th>Paid by</th>"}<th>Amount</th><th>Receipt</th></tr></thead><tbody>${memberRows||`<tr><td colspan="${memberCols}">No expenses recorded.</td></tr>`}</tbody><tfoot><tr><th colspan="${m?3:4}" style="text-align:right">${m?"MEMBER TOTAL":"ALL MEMBERS TOTAL"}</th><th>${fmt(total(mentries))}</th><th></th></tr></tfoot></table></div>`;
 
   const selectedCategory=categorySelect.value;
   const cent=db.expenses.filter(e=>!selectedCategory||e.category===selectedCategory).sort((a,b)=>b.date.localeCompare(a.date));
   const categoryLabel=selectedCategory||"All Categories";
-  const categoryRows=cent.map(e=>`<tr><td>${esc(e.date)}</td><td><button class="member-link" type="button" onclick="filterViewByExpenseItem(decodeURIComponent('${encodeURIComponent(e.item||"")}'))">${esc(e.item)}</button></td><td><button class="member-link" type="button" onclick="selectViewCategory('${esc(e.category||"Miscellaneous")}')">${esc(e.category||"Miscellaneous")}</button></td><td>${esc(db.members.find(m=>m.id===e.payer)?.name||"Unknown")}</td><td>${fmt(e.amount)}</td></tr>`).join("");
+  const categoryRows=cent.map(e=>`<tr><td>${esc(e.date)}</td><td><button class="member-link" type="button" onclick="filterViewByExpenseItem(decodeURIComponent('${encodeURIComponent(e.item||"")}'))">${esc(e.item)}</button></td><td><button class="member-link" type="button" onclick="filterViewByCategory('${esc(e.category||"Miscellaneous")}')">${esc(e.category||"Miscellaneous")}</button></td><td>${esc(db.members.find(m=>m.id===e.payer)?.name||"Unknown")}</td><td>${fmt(e.amount)}</td></tr>`).join("");
   $("viewCategorySummary").innerHTML=`<p><b>${esc(categoryLabel)}</b> · ${cent.length} expenses · Total: <b>${fmt(total(cent))}</b></p><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Expense</th><th>Category</th><th>Paid by</th><th>Amount</th></tr></thead><tbody>${categoryRows||'<tr><td colspan="5">No expenses recorded.</td></tr>'}</tbody><tfoot><tr><th colspan="4" style="text-align:right">${selectedCategory?"CATEGORY TOTAL":"ALL CATEGORIES TOTAL"}</th><th>${fmt(total(cent))}</th></tr></tfoot></table></div>`;
 
   const fm=$("filterMember"),fc=$("filterCategory");const prevM=fm.value,prevC=fc.value;
@@ -628,7 +634,8 @@ function renderViewPanels(){
   if([...fm.options].some(o=>o.value===prevM))fm.value=prevM;if([...fc.options].some(o=>o.value===prevC))fc.value=prevC;
   const needle=$("filterText").value.trim().toLowerCase();
   const all=[...db.expenses].filter(e=>(viewExpenseExactFilter?normalizeExpenseItem(e.item)===normalizeExpenseItem(viewExpenseExactFilter):(!needle||(String(e.item||"")+" "+String(e.remarks||"")).toLowerCase().includes(needle)))&&(!$("filterFrom").value||e.date>=$("filterFrom").value)&&(!$("filterTo").value||e.date<=$("filterTo").value)&&(!fm.value||e.payer===fm.value)&&(!fc.value||e.category===fc.value)).sort((a,b)=>b.date.localeCompare(a.date));
-  $("viewAllSummary").innerHTML=`<p>${viewExpenseExactFilter?`Expense filter: <b>${esc(viewExpenseExactFilter)}</b> · <button class="secondary" type="button" onclick="clearExpenseItemFilter()">Clear item filter</button><br>`:""}Filtered total: <b>${fmt(total(all))}</b> · ${all.length} transactions</p><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Expense</th><th>Category</th><th>Paid by</th><th>Amount</th><th>Receipt</th><th>Actions</th></tr></thead><tbody>${all.map(e=>`<tr><td>${esc(e.date)}</td><td><button class="member-link" type="button" onclick="filterViewByExpenseItem(decodeURIComponent('${encodeURIComponent(e.item||"")}'))">${esc(e.item)}</button></td><td><button class="member-link" type="button" onclick="filterViewByCategory('${esc(e.category||"Miscellaneous")}')">${esc(e.category||"Miscellaneous")}</button></td><td>${db.members.some(m=>m.id===e.payer)?`<button class="member-link" type="button" onclick="filterViewByMember('${e.payer}')">${esc(db.members.find(m=>m.id===e.payer).name)}</button>`:"Unknown"}</td><td>${fmt(e.amount)}</td><td>${e.receipt?`<a href="${e.receipt}" target="_blank" rel="noopener">View</a>`:"—"}</td><td><button class="secondary" onclick="editExpense('${e.id}')">Edit</button> <button class="danger" onclick="removeExpense('${e.id}')">×</button></td></tr>`).join("")||'<tr><td colspan="7">No matching expenses.</td></tr>'}</tbody><tfoot><tr><th colspan="4" style="text-align:right">FILTERED TOTAL</th><th>${fmt(total(all))}</th><th colspan="2"></th></tr></tfoot></table></div>`;
+  const activeFilter=viewExpenseExactFilter?`Expense: ${viewExpenseExactFilter}`:fm.value?`Member: ${db.members.find(m=>m.id===fm.value)?.name||"Selected member"}`:fc.value?`Category: ${fc.value}`:"All expenses";
+  $("viewAllSummary").innerHTML=`<p><b>${esc(activeFilter)}</b> · Total: <b>${fmt(total(all))}</b> · ${all.length} transactions</p><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Expense</th><th>Category</th><th>Paid by</th><th>Amount</th><th>Receipt</th><th>Actions</th></tr></thead><tbody>${all.map(e=>`<tr><td>${esc(e.date)}</td><td><button class="member-link" type="button" onclick="filterViewByExpenseItem(decodeURIComponent('${encodeURIComponent(e.item||"")}'))">${esc(e.item)}</button></td><td><button class="member-link" type="button" onclick="filterViewByCategory('${esc(e.category||"Miscellaneous")}')">${esc(e.category||"Miscellaneous")}</button></td><td>${db.members.some(m=>m.id===e.payer)?`<button class="member-link" type="button" onclick="filterViewByMember('${e.payer}')">${esc(db.members.find(m=>m.id===e.payer).name)}</button>`:"Unknown"}</td><td>${fmt(e.amount)}</td><td>${e.receipt?`<a href="${e.receipt}" target="_blank" rel="noopener">View</a>`:"—"}</td><td><button class="secondary" onclick="editExpense('${e.id}')">Edit</button> <button class="danger" onclick="removeExpense('${e.id}')">×</button></td></tr>`).join("")||'<tr><td colspan="7">No matching expenses.</td></tr>'}</tbody><tfoot><tr><th colspan="4" style="text-align:right">FILTERED TOTAL</th><th>${fmt(total(all))}</th><th colspan="2"></th></tr></tfoot></table></div>`;
 }
 function selectViewMember(memberId){$("viewMember").value=memberId;renderViewPanels()}
 function selectViewCategory(category){$("viewCategory").value=category;renderViewPanels()}
@@ -642,8 +649,8 @@ function openDashboardCategoryInView(encodedCategory){
   $("filterText").value="";$("filterFrom").value="";$("filterTo").value="";$("filterMember").value="";$("filterCategory").value=category;
   renderViewPanels();window.scrollTo({top:0,behavior:"smooth"});
 }
-function filterViewByMember(memberId){$("filterMember").value=memberId;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab==="view"));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("hidden",x.id!=="view"));document.querySelectorAll(".viewMode").forEach(b=>b.classList.toggle("active",b.dataset.view==="allView"));document.querySelectorAll(".viewPanel").forEach(x=>x.classList.toggle("hidden",x.id!=="allView"));renderViewPanels()}
-function filterViewByCategory(category){$("filterCategory").value=category;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab==="view"));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("hidden",x.id!=="view"));document.querySelectorAll(".viewMode").forEach(b=>b.classList.toggle("active",b.dataset.view==="allView"));document.querySelectorAll(".viewPanel").forEach(x=>x.classList.toggle("hidden",x.id!=="allView"));renderViewPanels()}
+function filterViewByMember(memberId){viewExpenseExactFilter="";$("filterText").value="";$("filterFrom").value="";$("filterTo").value="";$("filterCategory").value="";$("filterMember").value=memberId;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab==="view"));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("hidden",x.id!=="view"));document.querySelectorAll(".viewMode").forEach(b=>b.classList.toggle("active",b.dataset.view==="allView"));document.querySelectorAll(".viewPanel").forEach(x=>x.classList.toggle("hidden",x.id!=="allView"));renderViewPanels()}
+function filterViewByCategory(category){viewExpenseExactFilter="";$("filterText").value="";$("filterFrom").value="";$("filterTo").value="";$("filterMember").value="";$("filterCategory").value=category;document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab==="view"));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("hidden",x.id!=="view"));document.querySelectorAll(".viewMode").forEach(b=>b.classList.toggle("active",b.dataset.view==="allView"));document.querySelectorAll(".viewPanel").forEach(x=>x.classList.toggle("hidden",x.id!=="allView"));renderViewPanels()}
 function downloadViewText(filename,text){download(filename,text,"text/plain;charset=utf-8")}
 function whatsappText(text){
   const url="https://wa.me/?text="+encodeURIComponent(text);
@@ -727,7 +734,7 @@ $("downloadViewCategory").onclick=()=>downloadViewText("category-expenses.txt",c
 $("shareAllExpenses").onclick=()=>sendViewText("All Sabarimala expenses",allExpensesText());
 $("whatsappAllExpenses").onclick=()=>whatsappText(allExpensesText());
 $("downloadAllExpenses").onclick=()=>downloadViewText("all-sabarimala-expenses.txt",allExpensesText());
-$("addMember").onclick=addMember;$("quickEntry").addEventListener("input",()=>{quickSelectedMemberId=null;updateQuickPreview()});$("quickEntry").addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();if(!$("quickAddButton").disabled)quickAddExpense();else{const first=$("quickMemberSuggestions").querySelector("button");if(first){quickSelectedMemberId=first.dataset.memberId;updateQuickPreview()}}}});$("quickAddButton").onclick=quickAddExpense;$("addExpense").onclick=addExpense;$("cancelEdit").onclick=resetExpenseForm;$("shareReport").onclick=()=>sendViewText("Sabarimala expense report",reportText());$("downloadReport").onclick=()=>downloadViewText("sabarimala-expense-report.txt",reportText());$("addAdvance").onclick=addAdvance;$("advanceDate").value=localDateISO();["filterText","filterFrom","filterTo","filterMember","filterCategory"].forEach(id=>$(id).addEventListener(id==="filterText"?"input":"change",()=>{viewExpenseExactFilter="";renderViewPanels()}));$("clearFilters").onclick=()=>{viewExpenseExactFilter="";["filterText","filterFrom","filterTo"].forEach(id=>$(id).value="");$("filterMember").value=$("filterCategory").value="";renderViewPanels()};
+$("item").addEventListener("input",applyAutoExpenseCategory);$("addMember").onclick=addMember;$("quickEntry").addEventListener("input",()=>{quickSelectedMemberId=null;updateQuickPreview()});$("quickEntry").addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();if(!$("quickAddButton").disabled)quickAddExpense();else{const first=$("quickMemberSuggestions").querySelector("button");if(first){quickSelectedMemberId=first.dataset.memberId;updateQuickPreview()}}}});$("quickAddButton").onclick=quickAddExpense;$("addExpense").onclick=addExpense;$("cancelEdit").onclick=resetExpenseForm;$("shareReport").onclick=()=>sendViewText("Sabarimala expense report",reportText());$("downloadReport").onclick=()=>downloadViewText("sabarimala-expense-report.txt",reportText());$("addAdvance").onclick=addAdvance;$("advanceDate").value=localDateISO();["filterText","filterFrom","filterTo","filterMember","filterCategory"].forEach(id=>$(id).addEventListener(id==="filterText"?"input":"change",()=>{viewExpenseExactFilter="";renderViewPanels()}));$("clearFilters").onclick=()=>{viewExpenseExactFilter="";["filterText","filterFrom","filterTo"].forEach(id=>$(id).value="");$("filterMember").value=$("filterCategory").value="";renderViewPanels()};
 $("dashboardOpenAdvance").onclick=()=>{document.querySelector('[data-tab="advances"]').click();window.scrollTo({top:0,behavior:"smooth"});};$("closeAdvanceReceived").onclick=()=>document.querySelector('[data-tab="dashboard"]').click();
 $("googleClientId").value=localStorage.getItem("sabarimala_google_client_id")||"";
 $("connectDrive").onclick=()=>{if(initGoogleAuth())tokenClient.requestAccessToken({prompt:"consent"})};

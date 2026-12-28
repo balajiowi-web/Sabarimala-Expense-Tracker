@@ -143,3 +143,9 @@ Version 26 update:
 - Expense-item filters normalize Unicode, trim/collapse spaces, and compare using lowercase text.
 - Clicking Petrol matches Petrol, petrol, PETROL, and other capitalization variants across all members.
 - Service-worker cache bumped to v26.
+
+
+Version 27: Simplified View to one all-expenses list. Tapping a member, category, or expense name applies one filter only; no nested/sub-filters. Expense-name matching is case-insensitive.
+
+
+Version 28 update: Petrol, petrol, PETROL and other capitalization variants automatically select the Travel category in the Add Expense form. Diesel and fuel are also classified as Travel. The category is applied again when saving to ensure the correct classification.
