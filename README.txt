@@ -24,3 +24,15 @@ VERSION 6 - QUICK ADD
 - Service worker cache updated to v6 so installed PWAs can fetch the new app files.
 
 Category suggestion is keyword-based. If a description is ambiguous or unmatched, it defaults to Miscellaneous. The category can be changed in the Quick Add category selector before saving.
+
+
+VERSION 7 - SMART QUICK ADD
+- Member matching works regardless of word order: "100 ghee Rajesh Kumar", "ghee 100 Kumar Rajesh", and "Rajesh 100 ghee".
+- Recognizes partial member-name words (for example, "Raj 100 ghee") and one-character typos in longer words.
+- Displays full-name suggestions when the entry could match more than one member; tap the correct member.
+- Amount, member, description and category are previewed before saving.
+- Press Enter on a computer or Go/Done on the mobile keyboard to add a clear, unambiguous entry in one action.
+- The input is cleared and focused after saving for fast consecutive entry.
+- Service worker cache updated to v7.
+
+The parser runs locally in the browser; no expense text is sent to an AI service. Ambiguous member matches require selecting the intended full name to prevent assigning an expense to the wrong person.

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#38210e"><meta name="description" content="Offline-capable Sabarimala Yatra expense tracker"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sabarimala"><title>Sabarimala Yatra Expense Tracker</title>
 <style>
 :root{--bg:#f5f5ef;--card:#fff;--ink:#25251f;--muted:#73736a;--line:#e7e5da;--accent:#8a4c13;--green:#246b45;--red:#a43d32}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}header{background:linear-gradient(125deg,#38210e,#8a4c13);color:white;padding:24px 16px}.wrap{max-width:1000px;margin:auto;padding:0 15px}h1{font-size:23px;margin:0}header p{margin:6px 0 0;color:#f2ddc7}main{padding:17px 0 40px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card,.stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:13px}.stat small{display:block;color:var(--muted)}.stat b{font-size:21px;display:block;margin-top:5px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 14px}.tabs button{background:#e8e4d9;color:#443b30}.tabs button.active,button{background:var(--accent);color:#fff}button{border:0;border-radius:9px;padding:10px 13px;font:inherit;font-weight:650;cursor:pointer}button.secondary{background:#eeeae0;color:#4a3c2b}button.danger{background:#f5e7e4;color:var(--red)}input,select{width:100%;padding:10px;border:1px solid #d9d7ce;border-radius:9px;font:inherit;background:white;color:var(--ink)}label{display:block;color:var(--muted);font-size:13px;margin:9px 0 5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.muted{font-size:13px;color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted)}td:last-child,th:last-child{text-align:right}.hidden{display:none}.pill{display:inline-block;background:#f1eadf;color:#75420f;border-radius:30px;padding:3px 8px;font-size:12px}.bar{height:7px;background:#eeeae0;border-radius:8px;overflow:hidden}.bar span{display:block;height:100%;background:#b77a36}.empty{color:var(--muted);padding:12px 0}.filters{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:10px 0}.receipt-link{font-size:12px}@media(max-width:700px){.filters{grid-template-columns:1fr 1fr}}.quick-card{border:2px solid #d7b27d;background:#fffdf8}.quick-entry-row{align-items:stretch}.quick-entry-row input{font-size:18px;font-weight:600;min-width:0}.quick-entry-row button{flex:0 0 auto}.quick-preview{margin-top:10px;line-height:1.6}.quick-preview.ready{color:var(--green);font-weight:600}.quick-preview.error{color:var(--red)}.quick-category{max-width:360px;margin-top:8px}@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.fields{grid-template-columns:1fr}header h1{font-size:20px}.quick-entry-row{flex-direction:column}.quick-entry-row button{width:100%}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}header{background:linear-gradient(125deg,#38210e,#8a4c13);color:white;padding:24px 16px}.wrap{max-width:1000px;margin:auto;padding:0 15px}h1{font-size:23px;margin:0}header p{margin:6px 0 0;color:#f2ddc7}main{padding:17px 0 40px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card,.stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:13px}.stat small{display:block;color:var(--muted)}.stat b{font-size:21px;display:block;margin-top:5px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 14px}.tabs button{background:#e8e4d9;color:#443b30}.tabs button.active,button{background:var(--accent);color:#fff}button{border:0;border-radius:9px;padding:10px 13px;font:inherit;font-weight:650;cursor:pointer}button.secondary{background:#eeeae0;color:#4a3c2b}button.danger{background:#f5e7e4;color:var(--red)}input,select{width:100%;padding:10px;border:1px solid #d9d7ce;border-radius:9px;font:inherit;background:white;color:var(--ink)}label{display:block;color:var(--muted);font-size:13px;margin:9px 0 5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.muted{font-size:13px;color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted)}td:last-child,th:last-child{text-align:right}.hidden{display:none}.pill{display:inline-block;background:#f1eadf;color:#75420f;border-radius:30px;padding:3px 8px;font-size:12px}.bar{height:7px;background:#eeeae0;border-radius:8px;overflow:hidden}.bar span{display:block;height:100%;background:#b77a36}.empty{color:var(--muted);padding:12px 0}.filters{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:10px 0}.receipt-link{font-size:12px}@media(max-width:700px){.filters{grid-template-columns:1fr 1fr}}.quick-card{border:2px solid #d7b27d;background:#fffdf8}.quick-entry-row{align-items:stretch}.quick-entry-row input{font-size:18px;font-weight:600;min-width:0}.quick-suggestions{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.quick-suggestions button{padding:7px 11px;font-size:13px}.quick-suggestions:empty{display:none}.quick-help{margin-top:6px}.quick-entry-row button{flex:0 0 auto}.quick-preview{margin-top:10px;line-height:1.6}.quick-preview.ready{color:var(--green);font-weight:600}.quick-preview.error{color:var(--red)}.quick-category{max-width:360px;margin-top:8px}@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.fields{grid-template-columns:1fr}header h1{font-size:20px}.quick-entry-row{flex-direction:column}.quick-entry-row button{width:100%}}
 </style></head><body>
 <header><div class="wrap"><h1>🙏 Swamiye Saranam Ayyappa</h1><p>Sabarimala Yatra · Simple Expense Tracker</p></div></header>
 <main class="wrap">
@@ -12,8 +12,9 @@
 <section id="add" class="tab hidden">
 <div class="card quick-card">
 <h2>⚡ Quick Add</h2>
-<p class="muted">Type: <b>Member amount description</b> — for example, <b>Rajesh 100 ghee</b>. Press Enter or tap Add expense.</p>
-<div class="row quick-entry-row"><input id="quickEntry" type="text" autocomplete="off" placeholder="e.g. Rajesh 100 ghee" aria-label="Quick expense entry"><button id="quickAddButton" type="button" disabled>Add expense</button></div>
+<p class="muted">Type the member, amount and expense in any order. Example: <b>Rajesh 100 ghee</b>, <b>100 ghee Rajesh Kumar</b> or <b>ghee 100 Kumar Rajesh</b>. The member name can be partial or slightly misspelled. Press Enter / Go once to add.</p>
+<div class="row quick-entry-row"><input id="quickEntry" type="text" autocomplete="off" enterkeyhint="done" autocapitalize="sentences" placeholder="e.g. 100 ghee Rajesh Kumar" aria-label="Quick expense entry"><button id="quickAddButton" type="button" disabled>Add expense</button></div>
+<div id="quickMemberSuggestions" class="quick-suggestions" aria-label="Member name suggestions"></div>
 <div id="quickPreview" class="quick-preview muted" aria-live="polite">Enter a member, amount and expense description.</div>
 <div id="quickCategoryWrap" class="quick-category hidden"><label for="quickCategory">Category (auto-selected; change if needed)</label><select id="quickCategory"></select></div>
 </div>
@@ -234,29 +235,85 @@ function inferQuickCategory(description){
   for(const [category,pattern] of rules)if(pattern.test(text))return category;
   return "Miscellaneous";
 }
+// Match member names independent of word order, with partial-word and small-typo tolerance.
+let quickSelectedMemberId=null;
+function quickWords(value){
+  return [...String(value||"").matchAll(/[\p{L}\p{N}]+/gu)].map(m=>({text:m[0],norm:m[0].toLocaleLowerCase(),index:m.index}));
+}
+function quickEditDistance(a,b){
+  if(Math.abs(a.length-b.length)>1)return 2;
+  let prev=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){
+    const cur=[i];let rowMin=i;
+    for(let j=1;j<=b.length;j++){
+      cur[j]=Math.min(cur[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));
+      rowMin=Math.min(rowMin,cur[j]);
+    }
+    if(rowMin>1)return 2;prev=cur;
+  }
+  return prev[b.length];
+}
+function quickTokenQuality(query,known){
+  if(query===known)return 1;
+  if(query.length>=2&&known.startsWith(query))return .88;
+  if(Math.min(query.length,known.length)>=4&&quickEditDistance(query,known)===1)return .72;
+  return 0;
+}
+function quickMemberCandidates(words){
+  const candidates=[];
+  for(const member of db.members){
+    const nameWords=quickWords(member.name);
+    const used=new Set(),matched=[];let quality=0;
+    for(const nw of nameWords){
+      let best={q:0,i:-1};
+      words.forEach((w,i)=>{if(used.has(i))return;const q=quickTokenQuality(w.norm,nw.norm);if(q>best.q)best={q,i};});
+      if(best.i>=0&&best.q>0){used.add(best.i);matched.push(best.i);quality+=best.q;}
+    }
+    if(matched.length){
+      const coverage=matched.length/Math.max(1,nameWords.length);
+      candidates.push({member,matched,coverage,score:quality+coverage*.12,complete:matched.length===nameWords.length});
+    }
+  }
+  return candidates.sort((a,b)=>b.score-a.score||b.member.name.length-a.member.name.length);
+}
 function parseQuickEntry(raw){
   const input=String(raw||"").trim();
-  if(!input)return {error:"Type a member name, amount and description."};
-  if(!db.members.length)return {error:"Add group members first."};
-  const lower=input.toLocaleLowerCase();
-  const member=[...db.members].sort((a,b)=>b.name.length-a.name.length).find(m=>{
-    const n=m.name.trim().toLocaleLowerCase();
-    return lower===n || lower.startsWith(n+" ") || lower.startsWith(n+"\t");
-  });
-  if(!member)return {error:"Member not recognised. Start with an existing member name, e.g. Rajesh 100 ghee."};
-  let rest=input.slice(member.name.length).trim();
-  const amountMatch=rest.match(/(?:₹\s*)?([0-9]+(?:,[0-9]{3})*(?:\.[0-9]{1,2})?)/);
-  if(!amountMatch)return {error:"Amount not found. Example: Rajesh 100 ghee."};
-  const amount=Number(amountMatch[1].replace(/,/g,""));
-  if(!(amount>0)&&Number.isFinite(amount))return {error:"Enter an amount greater than zero."};
-  if(!Number.isFinite(amount)||amount<=0)return {error:"Enter a valid amount greater than zero."};
-  const description=(rest.slice(0,amountMatch.index)+" "+rest.slice(amountMatch.index+amountMatch[0].length)).replace(/[₹,]/g," ").replace(/\s+/g," ").trim();
-  if(!description)return {error:"Expense description is missing. Example: Rajesh 100 ghee."};
-  return {member,amount,description,category:inferQuickCategory(description)};
+  if(!input)return {error:"Type a member, amount and expense description.",suggestions:[]};
+  if(!db.members.length)return {error:"Add group members first.",suggestions:[]};
+  const amountRe=/(?:₹\s*)?([0-9]+(?:,[0-9]{3})*(?:\.[0-9]{1,2})?)/;
+  const amountMatch=input.match(amountRe);
+  const amount=amountMatch?Number(amountMatch[1].replace(/,/g,"")):null;
+  const rest=amountMatch?(input.slice(0,amountMatch.index)+" "+input.slice(amountMatch.index+amountMatch[0].length)).trim():input;
+  const words=quickWords(rest);
+  const candidates=quickMemberCandidates(words);
+  const suggestions=candidates.slice(0,5).map(x=>x.member);
+  let chosen=null;
+  if(quickSelectedMemberId){chosen=candidates.find(x=>x.member.id===quickSelectedMemberId)||null;}
+  if(!chosen&&candidates.length){
+    const first=candidates[0],second=candidates[1];
+    if(!second||first.score-second.score>=.16)chosen=first;
+  }
+  if(!chosen){
+    if(!amountMatch)return {error:"Enter an amount. You can type the member and expense in any order.",suggestions};
+    if(candidates.length>1)return {error:"Which member did you mean? Select the full name below.",suggestions,ambiguous:true};
+    return {error:"Member not recognised. Check the name or select a suggestion.",suggestions};
+  }
+  if(!amountMatch)return {error:"Enter an amount, for example 100.",suggestions,member:chosen.member};
+  if(!Number.isFinite(amount)||amount<=0)return {error:"Enter a valid amount greater than zero.",suggestions};
+  const remove=new Set(chosen.matched);
+  const description=words.filter((w,i)=>!remove.has(i)).map(w=>w.text).join(" ").trim();
+  if(!description)return {error:"Expense description is missing. Example: Rajesh 100 ghee.",suggestions};
+  return {member:chosen.member,amount,description,category:inferQuickCategory(description),suggestions};
+}
+function renderQuickSuggestions(members){
+  const box=$("quickMemberSuggestions");
+  box.innerHTML=(members||[]).map(m=>`<button type="button" class="secondary" data-member-id="${esc(m.id)}">${esc(m.name)}</button>`).join("");
+  box.querySelectorAll("button[data-member-id]").forEach(button=>button.addEventListener("click",()=>{quickSelectedMemberId=button.dataset.memberId;updateQuickPreview();$("quickEntry").focus();}));
 }
 function updateQuickPreview(){
   const parsed=parseQuickEntry($("quickEntry").value),preview=$("quickPreview"),button=$("quickAddButton"),wrap=$("quickCategoryWrap");
-  if(parsed.error){preview.className="quick-preview "+($("quickEntry").value.trim()?"error":"muted");preview.textContent=parsed.error;button.disabled=true;wrap.classList.add("hidden");return}
+  renderQuickSuggestions(parsed.suggestions||[]);
+  if(parsed.error){preview.className="quick-preview "+($("quickEntry").value.trim()?"error":"muted");preview.textContent=parsed.error;button.disabled=true;wrap.classList.add("hidden");return;}
   $("quickCategory").value=parsed.category;
   preview.className="quick-preview ready";
   preview.textContent=`Member: ${parsed.member.name} · Amount: ${fmt(parsed.amount)} · Description: ${parsed.description} · Category: ${parsed.category}`;
@@ -267,8 +324,8 @@ function quickAddExpense(){
   if(parsed.error){updateQuickPreview();return alert(parsed.error)}
   const category=$("quickCategory").value||parsed.category;
   db.expenses.push({id:crypto.randomUUID(),payer:parsed.member.id,item:parsed.description,category,amount:parsed.amount,date:new Date().toISOString().slice(0,10),remarks:"",receipt:""});
-  $("quickEntry").value="";$("quickPreview").className="quick-preview muted";$("quickPreview").textContent="Expense added. Enter the next expense.";$("quickAddButton").disabled=true;$("quickCategoryWrap").classList.add("hidden");
-  save();
+  $("quickEntry").value="";quickSelectedMemberId=null;renderQuickSuggestions([]);$("quickPreview").className="quick-preview muted";$("quickPreview").textContent="Expense added. Enter the next expense.";$("quickAddButton").disabled=true;$("quickCategoryWrap").classList.add("hidden");
+  save();$("quickEntry").focus();
 }
 async function addExpense(){
   const payer=$("payer").value,item=$("item").value.trim(),amount=Number($("amount").value),date=$("date").value||new Date().toISOString().slice(0,10);
@@ -413,7 +470,7 @@ $("downloadViewCategory").onclick=()=>downloadViewText("category-expenses.txt",c
 $("shareAllExpenses").onclick=()=>sendViewText("All Sabarimala expenses",allExpensesText());
 $("whatsappAllExpenses").onclick=()=>whatsappText(allExpensesText());
 $("downloadAllExpenses").onclick=()=>downloadViewText("all-sabarimala-expenses.txt",allExpensesText());
-$("addMember").onclick=addMember;$("quickEntry").addEventListener("input",updateQuickPreview);$("quickEntry").addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();if(!$("quickAddButton").disabled)quickAddExpense()}});$("quickAddButton").onclick=quickAddExpense;$("addExpense").onclick=addExpense;$("cancelEdit").onclick=resetExpenseForm;$("shareReport").onclick=()=>sendViewText("Sabarimala expense report",reportText());$("downloadReport").onclick=()=>downloadViewText("sabarimala-expense-report.txt",reportText());$("addAdvance").onclick=addAdvance;$("advanceDate").value=new Date().toISOString().slice(0,10);["filterText","filterFrom","filterTo","filterMember","filterCategory"].forEach(id=>$(id).addEventListener(id==="filterText"?"input":"change",renderViewPanels));$("clearFilters").onclick=()=>{["filterText","filterFrom","filterTo"].forEach(id=>$(id).value="");$("filterMember").value=$("filterCategory").value="";renderViewPanels()};
+$("addMember").onclick=addMember;$("quickEntry").addEventListener("input",()=>{quickSelectedMemberId=null;updateQuickPreview()});$("quickEntry").addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();if(!$("quickAddButton").disabled)quickAddExpense();else{const first=$("quickMemberSuggestions").querySelector("button");if(first){quickSelectedMemberId=first.dataset.memberId;updateQuickPreview()}}}});$("quickAddButton").onclick=quickAddExpense;$("addExpense").onclick=addExpense;$("cancelEdit").onclick=resetExpenseForm;$("shareReport").onclick=()=>sendViewText("Sabarimala expense report",reportText());$("downloadReport").onclick=()=>downloadViewText("sabarimala-expense-report.txt",reportText());$("addAdvance").onclick=addAdvance;$("advanceDate").value=new Date().toISOString().slice(0,10);["filterText","filterFrom","filterTo","filterMember","filterCategory"].forEach(id=>$(id).addEventListener(id==="filterText"?"input":"change",renderViewPanels));$("clearFilters").onclick=()=>{["filterText","filterFrom","filterTo"].forEach(id=>$(id).value="");$("filterMember").value=$("filterCategory").value="";renderViewPanels()};
 $("googleClientId").value=localStorage.getItem("sabarimala_google_client_id")||"";
 $("connectDrive").onclick=()=>{if(initGoogleAuth())tokenClient.requestAccessToken({prompt:"consent"})};
 $("driveBackup").onclick=async()=>{try{await manualDriveBackup()}catch(err){driveStatus(err.message);alert(err.message)}};
