@@ -112,7 +112,7 @@ $("settlement").innerHTML=db.members.map(m=>{let paid=total(db.expenses.filter(e
 $("memberList").innerHTML=db.members.map(m=>`<div class="row" style="padding:9px 0;border-bottom:1px solid #eee"><span>${esc(m.name)}</span><button class="danger" style="flex:0 0 auto" onclick="removeMember('${m.id}')">Remove</button></div>`).join("")||'<div class="empty">No members added.</div>';
 let items=group(db.expenses,"item");$("itemReport").innerHTML=Object.entries(items).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row" style="padding:7px 0;border-bottom:1px solid #eee"><span>${esc(k)}</span><b style="text-align:right">${fmt(v)}</b></div>`).join("")||'<div class="empty">No items yet.</div>';
 $("categoryReport").innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row" style="padding:7px 0;border-bottom:1px solid #eee"><span>${esc(k)}</span><b style="text-align:right">${fmt(v)}</b></div>`).join("")||'<div class="empty">No categories yet.</div>';
-renderViewPanels()'}
+renderViewPanels()}
 function memberViewText(memberId){
   const m=db.members.find(x=>x.id===memberId);if(!m)return "No member selected.";
   const entries=[...db.expenses].filter(e=>e.payer===memberId).sort((a,b)=>b.date.localeCompare(a.date));
