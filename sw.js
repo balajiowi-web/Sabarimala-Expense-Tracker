@@ -1,5 +1,5 @@
-const CACHE_NAME = "sabarimala-pwa-v7";
-const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
+const CACHE_NAME = "sabarimala-pwa-v24";
+const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./ayyappa.png"];
 const XLSX_URL = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
 
 self.addEventListener("install", event => {
