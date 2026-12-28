@@ -1,4 +1,4 @@
-const CACHE_NAME = "sabarimala-pwa-v3";
+const CACHE_NAME = "sabarimala-pwa-v4";
 const APP_FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png"];
 const XLSX_URL = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
 
