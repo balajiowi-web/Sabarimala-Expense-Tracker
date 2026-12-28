@@ -129,3 +129,17 @@ VERSION 20 UPDATE
 Version 21 updates: Added a dedicated Settlement tab beside View. Pending who-pays-whom suggestions and Mark as Settled actions are managed in that tab; Reports retain a read-only settlement section for the final statement. The Ayyappa header image is embedded directly in index.html so it displays reliably on GitHub Pages and installed PWAs. Service worker cache updated to v21.
 \n\nVersion 23: Added an explanation beside each pending and completed settlement transfer, showing how the payer's contribution compares with their equal share and why the recipient is due to receive funds. The same explanation is included in the generated final statement PDF and text export.\n
 Version 24: Settlement tab and generated final statement now explain each transfer by showing how far the payer remains below the equal share and how far the recipient remains above the equal share, after completed transfers are accounted for.
+
+
+VERSION 25 – VIEW ITEM FILTER FIX
+- Clicking an expense item (for example, Petrol) from Member-wise, Category-wise, or All Expenses opens the All Expenses list filtered to that item across all members and categories.
+- Item matching is case-insensitive and ignores leading/trailing or repeated spaces (Petrol, PETROL and " petrol " match).
+- The filtered list shows matching transactions, transaction count and filtered total. Other filters are cleared when an item is selected.
+- Clear Item Filter restores the complete expense list.
+- Service worker cache updated to v25. Existing localStorage database key is unchanged.
+
+
+Version 26 update:
+- Expense-item filters normalize Unicode, trim/collapse spaces, and compare using lowercase text.
+- Clicking Petrol matches Petrol, petrol, PETROL, and other capitalization variants across all members.
+- Service-worker cache bumped to v26.
