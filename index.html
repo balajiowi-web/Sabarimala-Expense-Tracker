@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#38210e"><meta name="description" content="Offline-capable Sabarimala Yatra expense tracker"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sabarimala"><title>Sabarimala Yatra Expense Tracker</title>
+<style>
+:root{--bg:#f5f5ef;--card:#fff;--ink:#25251f;--muted:#73736a;--line:#e7e5da;--accent:#8a4c13;--green:#246b45;--red:#a43d32}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}header{background:linear-gradient(125deg,#38210e,#8a4c13);color:white;padding:24px 16px}.wrap{max-width:1000px;margin:auto;padding:0 15px}h1{font-size:23px;margin:0}header p{margin:6px 0 0;color:#f2ddc7}main{padding:17px 0 40px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card,.stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:13px}.stat small{display:block;color:var(--muted)}.stat b{font-size:21px;display:block;margin-top:5px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 14px}.tabs button{background:#e8e4d9;color:#443b30}.tabs button.active,button{background:var(--accent);color:#fff}button{border:0;border-radius:9px;padding:10px 13px;font:inherit;font-weight:650;cursor:pointer}button.secondary{background:#eeeae0;color:#4a3c2b}button.danger{background:#f5e7e4;color:var(--red)}input,select{width:100%;padding:10px;border:1px solid #d9d7ce;border-radius:9px;font:inherit;background:white;color:var(--ink)}label{display:block;color:var(--muted);font-size:13px;margin:9px 0 5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.muted{font-size:13px;color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted)}td:last-child,th:last-child{text-align:right}.hidden{display:none}.pill{display:inline-block;background:#f1eadf;color:#75420f;border-radius:30px;padding:3px 8px;font-size:12px}.bar{height:7px;background:#eeeae0;border-radius:8px;overflow:hidden}.bar span{display:block;height:100%;background:#b77a36}.empty{color:var(--muted);padding:12px 0}@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.fields{grid-template-columns:1fr}header h1{font-size:20px}}
+</style></head><body>
+<header><div class="wrap"><h1>🙏 Swamiye Saranam Ayyappa</h1><p>Sabarimala Yatra · Simple Expense Tracker</p></div></header>
+<main class="wrap">
+<div class="stats"><div class="stat"><small>Total expenses</small><b id="total">₹0</b></div><div class="stat"><small>Members</small><b id="memberCount">0</b></div><div class="stat"><small>Transactions</small><b id="txCount">0</b></div><div class="stat"><small>Equal share / member</small><b id="share">₹0</b></div></div>
+<div class="tabs"><button class="active" data-tab="dashboard">Dashboard</button><button data-tab="add">Add expense</button><button data-tab="members">Members</button><button data-tab="reports">Reports</button><button data-tab="view">View</button></div>
+<section id="dashboard" class="tab"><div class="grid2"><div class="card"><h3>Member-wise expense summary</h3><div id="memberSummary"></div></div><div class="card"><h3 id="memberDetailTitle">Member contributions</h3><div id="memberDetail"><p class="muted">Select a member above to view only the expenses paid by that member.</p></div></div><div class="card"><h3>Category-wise expense</h3><div id="categorySummary"></div></div></div><div class="card"><h3>Settlement summary</h3><p class="muted">Based on equal sharing across all listed members. Positive means the member should receive; negative means the member owes.</p><div id="settlement"></div></div></section>
+<section id="add" class="tab hidden"><div class="card"><h2>Add an expense</h2><div class="fields"><div><label>Paid by</label><select id="payer"></select></div><div><label>Expense name</label><input id="item" placeholder="e.g. Petrol, Neyyabhishekam"></div><div><label>Category</label><select id="category"></select></div><div><label>Amount (₹)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00"></div><div><label>Date</label><input id="date" type="date"></div><div><label>Remarks (optional)</label><input id="remarks" placeholder="Additional details"></div></div><button id="addExpense" style="margin-top:14px">Save expense</button></div></section>
+<section id="members" class="tab hidden"><div class="card"><h2>Add group members</h2><div class="row"><div><label>Member name</label><input id="memberName" placeholder="Enter member name"></div><div style="flex:0 0 auto"><label>&nbsp;</label><button id="addMember">Add member</button></div></div><div id="memberList"></div></div></section>
+<section id="reports" class="tab hidden"><div class="grid2"><div class="card"><h3>Item-wise totals</h3><div id="itemReport"></div></div><div class="card"><h3>Category-wise totals</h3><div id="categoryReport"></div></div></div><div class="card"><h3>Backup and export</h3><p class="muted">Keep a JSON copy on your device, or back it up to your Google Drive.</p><div class="row"><button id="backup" class="secondary">Download JSON</button><button id="csv" class="secondary">Export CSV</button><button id="excel" class="secondary">Download Excel</button><label class="secondary" style="padding:10px;border-radius:9px;cursor:pointer;text-align:center">Restore JSON<input id="restore" type="file" accept=".json" style="display:none"></label></div></div>
+<div class="card"><h3>Google Drive backup</h3>
+<p class="muted">Connect your Google account once. You can then back up manually, and the app can update the backup automatically whenever you save a new expense.</p>
+<label>Google OAuth Client ID</label><input id="googleClientId" placeholder="Paste your Google OAuth Client ID">
+<div class="row" style="margin-top:10px"><button id="connectDrive">Connect Google Drive</button><button id="driveBackup" class="secondary" disabled>Back up now</button><button id="disconnectDrive" class="secondary">Disconnect</button></div>
+<p id="driveStatus" class="muted" style="margin-top:10px">Google Drive is not connected.</p>
+<p class="muted">The backup is saved as <b>sabarimala-yatra-backup.json</b> in your Google Drive. Automatic backup runs after a new expense is saved while Google Drive access is active.</p>
+</div></section>
+<section id="view" class="tab hidden">
+<div class="card"><h2>View expenses</h2><p class="muted">Choose what you want to review and share.</p>
+<div class="row"><button class="secondary viewMode active" data-view="membersView">Member-wise</button><button class="secondary viewMode" data-view="categoriesView">Category-wise</button><button class="secondary viewMode" data-view="allView">All expenses</button></div>
+</div>
+<div id="membersView" class="viewPanel">
+  <div class="card"><h3>Member contributions</h3><label>Select member</label><select id="viewMember"></select><div id="viewMemberSummary"></div><div class="row" style="margin-top:12px"><button id="shareViewMember">Send as text</button><button id="whatsappViewMember" class="secondary">WhatsApp</button><button id="downloadViewMember" class="secondary">Download .txt</button></div></div>
+</div>
+<div id="categoriesView" class="viewPanel hidden">
+  <div class="card"><h3>Category expenses</h3><label>Select category</label><select id="viewCategory"></select><div id="viewCategorySummary"></div><div class="row" style="margin-top:12px"><button id="shareViewCategory">Send as text</button><button id="whatsappViewCategory" class="secondary">WhatsApp</button><button id="downloadViewCategory" class="secondary">Download .txt</button></div></div>
+</div>
+<div id="allView" class="viewPanel hidden">
+  <div class="card"><h3>All expenses</h3><div id="viewAllSummary"></div><div class="row" style="margin-top:12px"><button id="shareAllExpenses">Send as text</button><button id="whatsappAllExpenses" class="secondary">WhatsApp</button><button id="downloadAllExpenses" class="secondary">Download .txt</button></div></div>
+</div>
+</section>
+<p class="muted">Data is saved in this browser on this device. Use Backup regularly. Clearing browser data may erase the entries.</p>
+</main>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+const KEY="sabarimala_simple_v1",CATS=["Pooja & Offerings","Temple Donations","Annadhanam","Travel","Accommodation","Food & Refreshments","Irumudi","Pilgrimage Supplies","Medical","Parking & Toll","Miscellaneous"];
+let db=JSON.parse(localStorage.getItem(KEY)||'{"members":[],"expenses":[]}');
+const DRIVE_FILE_NAME="sabarimala-yatra-backup.json";
+let driveToken=null, tokenClient=null, driveReady=false, autoBackupEnabled=false;
+const $=id=>document.getElementById(id),fmt=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+function driveStatus(msg){$("driveStatus").textContent=msg}
+function setDriveConnected(connected){
+  driveReady=connected;
+  $("driveBackup").disabled=!connected;
+  $("connectDrive").textContent=connected?"Reconnect Google Drive":"Connect Google Drive";
+}
+function initGoogleAuth(){
+  const clientId=$("googleClientId").value.trim();
+  if(!clientId){alert("Enter your Google OAuth Client ID first.");return false}
+  localStorage.setItem("sabarimala_google_client_id",clientId);
+  if(!window.google?.accounts?.oauth2){driveStatus("Google sign-in library is still loading. Please try again in a moment.");return false}
+  tokenClient=google.accounts.oauth2.initTokenClient({
+    client_id:clientId,
+    scope:"https://www.googleapis.com/auth/drive.file",
+    callback:async response=>{
+      if(response.error){driveToken=null;setDriveConnected(false);driveStatus("Google authorization failed: "+response.error);return}
+      driveToken=response.access_token;setDriveConnected(true);autoBackupEnabled=true;
+      driveStatus("Google Drive connected. Automatic backup is enabled.");
+      try{await uploadDriveBackup();}catch(err){driveStatus("Connected, but backup failed: "+err.message)}
+    }
+  });
+  return true;
+}
+async function driveRequest(url,options={}){
+  const response=await fetch(url,{...options,headers:{...(options.headers||{}),Authorization:"Bearer "+driveToken}});
+  if(!response.ok){let msg=await response.text();throw new Error("Google Drive error ("+response.status+"): "+msg.slice(0,180))}
+  return response.status===204?null:response.json();
+}
+async function uploadDriveBackup(){
+  if(!driveToken)throw new Error("Connect Google Drive first.");
+  const content=JSON.stringify(db,null,2);
+  const q=encodeURIComponent("name='"+DRIVE_FILE_NAME+"' and trashed=false");
+  const found=await driveRequest("https://www.googleapis.com/drive/v3/files?q="+q+"&spaces=drive&fields=files(id,name)");
+  const file=found.files?.[0];
+  let result;
+  if(file){
+    const r=await fetch("https://www.googleapis.com/upload/drive/v3/files/"+file.id+"?uploadType=media",{method:"PATCH",headers:{Authorization:"Bearer "+driveToken,"Content-Type":"application/json"},body:content});
+    if(!r.ok)throw new Error("Could not update Drive backup ("+r.status+").");
+    result=await r.json();
+  }else{
+    const boundary="sabarimala_backup_boundary";
+    const metadata=JSON.stringify({name:DRIVE_FILE_NAME,mimeType:"application/json"});
+    const body="--"+boundary+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+metadata+"\r\n--"+boundary+"\r\nContent-Type: application/json\r\n\r\n"+content+"\r\n--"+boundary+"--";
+    const r=await fetch("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name",{method:"POST",headers:{Authorization:"Bearer "+driveToken,"Content-Type":"multipart/related; boundary="+boundary},body});
+    if(!r.ok)throw new Error("Could not create Drive backup ("+r.status+").");
+    result=await r.json();
+  }
+  driveStatus("Last backup to Google Drive: "+new Date().toLocaleString()+".");
+  return result;
+}
+async function automaticDriveBackup(){
+  if(!autoBackupEnabled||!driveToken)return;
+  try{await uploadDriveBackup()}catch(err){driveStatus("Expense saved locally, but automatic Drive backup failed. Use Back up now after reconnecting.")}
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function total(a){return a.reduce((s,x)=>s+Number(x.amount),0)}
+function group(a,k){return a.reduce((o,x)=>{let z=x[k]||"Other";o[z]=(o[z]||0)+Number(x.amount);return o},{})}
+function addMember(){let n=$("memberName").value.trim();if(!n)return alert("Enter member name.");if(db.members.some(m=>m.name.toLowerCase()===n.toLowerCase()))return alert("Member already exists.");db.members.push({id:crypto.randomUUID(),name:n});$("memberName").value="";save()}
+function addExpense(){let payer=$("payer").value,item=$("item").value.trim(),amount=Number($("amount").value);if(!db.members.length)return alert("Add members first.");if(!item||!(amount>0))return alert("Enter expense name and valid amount.");db.expenses.push({id:crypto.randomUUID(),payer,item,category:$("category").value,amount,date:$("date").value||new Date().toISOString().slice(0,10),remarks:$("remarks").value.trim()});$("item").value=$("amount").value=$("remarks").value="";save();alert("Expense saved.");automaticDriveBackup();}
+function render(){let sum=total(db.expenses),share=db.members.length?sum/db.members.length:0;$("total").textContent=fmt(sum);$("memberCount").textContent=db.members.length;$("txCount").textContent=db.expenses.length;$("share").textContent=fmt(share);
+$("payer").innerHTML=db.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("")||'<option value="">Add members first</option>';
+$("memberSummary").innerHTML=db.members.length?`<div style="overflow:auto"><table><thead><tr><th>Member (select)</th><th>Paid</th><th>Share</th><th>Net</th></tr></thead><tbody>${db.members.map(m=>{let paid=total(db.expenses.filter(e=>e.payer===m.id)),bal=paid-share;return `<tr onclick="showMemberContributions('${m.id}')" style="cursor:pointer"><td><button class="secondary" style="padding:5px 8px">${esc(m.name)}</button></td><td>${fmt(paid)}</td><td>${fmt(share)}</td><td style="color:${bal>=0?'#246b45':'#a43d32'};font-weight:650">${bal>=0?'+':'−'}${fmt(Math.abs(bal))}</td></tr>`}).join("")}</tbody></table></div><p class="muted">Select a member's name to see only the expenses paid by that member. Paid = total contributed; Share = equal share; Net = amount to receive (+) or pay (−).</p>`:'<div class="empty">Add members to begin.</div>';
+if(window.selectedMemberId && db.members.some(m=>m.id===window.selectedMemberId)) showMemberContributions(window.selectedMemberId);
+let cats=group(db.expenses,"category");$("categorySummary").innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row" style="margin:9px 0"><span>${esc(k)}</span><b style="text-align:right">${fmt(v)}</b></div>`).join("")||'<div class="empty">No expenses yet.</div>';
+$("settlement").innerHTML=db.members.map(m=>{let paid=total(db.expenses.filter(e=>e.payer===m.id)),bal=paid-share;return `<div class="row" style="border-bottom:1px solid #eee;padding:9px 0"><span>${esc(m.name)}</span><span style="text-align:right">${fmt(paid)}<br><small class="muted">${bal>=0?"To receive ":"Owes "}${fmt(Math.abs(bal))}</small></span></div>`}).join("")||'<div class="empty">No members yet.</div>';
+$("memberList").innerHTML=db.members.map(m=>`<div class="row" style="padding:9px 0;border-bottom:1px solid #eee"><span>${esc(m.name)}</span><button class="danger" style="flex:0 0 auto" onclick="removeMember('${m.id}')">Remove</button></div>`).join("")||'<div class="empty">No members added.</div>';
+let items=group(db.expenses,"item");$("itemReport").innerHTML=Object.entries(items).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row" style="padding:7px 0;border-bottom:1px solid #eee"><span>${esc(k)}</span><b style="text-align:right">${fmt(v)}</b></div>`).join("")||'<div class="empty">No items yet.</div>';
+$("categoryReport").innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="row" style="padding:7px 0;border-bottom:1px solid #eee"><span>${esc(k)}</span><b style="text-align:right">${fmt(v)}</b></div>`).join("")||'<div class="empty">No categories yet.</div>';
+renderViewPanels()'}
+function memberViewText(memberId){
+  const m=db.members.find(x=>x.id===memberId);if(!m)return "No member selected.";
+  const entries=[...db.expenses].filter(e=>e.payer===memberId).sort((a,b)=>b.date.localeCompare(a.date));
+  const paid=total(entries),share=db.members.length?total(db.expenses)/db.members.length:0,bal=paid-share;
+  return [`SABARIMALA YATRA – MEMBER-WISE EXPENSES`,`Member: ${m.name}`,`Total contributed: ${fmt(paid)}`,`Equal share: ${fmt(share)}`,`Net: ${bal>=0?"To receive ":"To pay "}${fmt(Math.abs(bal))}`,"","Transactions:",...(entries.length?entries.map(e=>`${e.date} | ${e.item} | ${e.category} | ${fmt(e.amount)}`):["No expenses recorded."]),"",`Total group expenses: ${fmt(total(db.expenses))}`].join("\n");
+}
+function categoryViewText(category){
+  const entries=[...db.expenses].filter(e=>e.category===category).sort((a,b)=>b.date.localeCompare(a.date));
+  return [`SABARIMALA YATRA – CATEGORY-WISE EXPENSES`,`Category: ${category}`,`Category total: ${fmt(total(entries))}`,"","Transactions:",...(entries.length?entries.map(e=>`${e.date} | ${e.item} | Paid by ${db.members.find(m=>m.id===e.payer)?.name||"Unknown"} | ${fmt(e.amount)}`):["No expenses recorded."]),"",`Total group expenses: ${fmt(total(db.expenses))}`].join("\n");
+}
+function allExpensesText(){
+  const entries=[...db.expenses].sort((a,b)=>b.date.localeCompare(a.date));
+  return ["SABARIMALA YATRA – ALL EXPENSES",`Total expenses: ${fmt(total(entries))}`,`Transactions: ${entries.length}`,"",...(entries.length?entries.map(e=>`${e.date} | ${e.item} | ${e.category} | ${db.members.find(m=>m.id===e.payer)?.name||"Unknown"} | ${fmt(e.amount)}`):["No expenses recorded."])].join("\n");
+}
+function renderViewPanels(){
+  const memberSelect=$("viewMember"),categorySelect=$("viewCategory");
+  if(!memberSelect||!categorySelect)return;
+  const oldMember=memberSelect.value,oldCategory=categorySelect.value;
+  memberSelect.innerHTML=db.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("")||'<option value="">No members</option>';
+  categorySelect.innerHTML=[...new Set([...CATS,...db.expenses.map(e=>e.category).filter(Boolean)])].map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  if(db.members.some(m=>m.id===oldMember))memberSelect.value=oldMember;
+  if([...categorySelect.options].some(o=>o.value===oldCategory))categorySelect.value=oldCategory;
+  const mtext=memberViewText(memberSelect.value);
+  const m=db.members.find(x=>x.id===memberSelect.value);
+  const mentries=db.expenses.filter(e=>e.payer===memberSelect.value).sort((a,b)=>b.date.localeCompare(a.date));
+  $("viewMemberSummary").innerHTML=m?`<p><b>${esc(m.name)}</b> · Total paid: <b>${fmt(total(mentries))}</b> · ${mentries.length} expenses</p><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Expense</th><th>Category</th><th>Amount</th></tr></thead><tbody>${mentries.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.item)}</td><td>${esc(e.category)}</td><td>${fmt(e.amount)}</td></tr>`).join("")||'<tr><td colspan="4">No expenses recorded.</td></tr>'}</tbody></table></div>`:'<p class="muted">Add members to view contributions.</p>';
+  const cat=categorySelect.value,cent= db.expenses.filter(e=>e.category===cat).sort((a,b)=>b.date.localeCompare(a.date));
+  $("viewCategorySummary").innerHTML=`<p><b>${esc(cat)}</b> · Total: <b>${fmt(total(cent))}</b> · ${cent.length} expenses</p><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Expense</th><th>Paid by</th><th>Amount</th></tr></thead><tbody>${cent.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.item)}</td><td>${esc(db.members.find(m=>m.id===e.payer)?.name||"Unknown")}</td><td>${fmt(e.amount)}</td></tr>`).join("")||'<tr><td colspan="4">No expenses recorded.</td></tr>'}</tbody></table></div>`;
+  const all=[...db.expenses].sort((a,b)=>b.date.localeCompare(a.date));
+  $("viewAllSummary").innerHTML=`<p>Total: <b>${fmt(total(all))}</b> · ${all.length} transactions</p><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Expense</th><th>Category</th><th>Paid by</th><th>Amount</th><th></th></tr></thead><tbody>${all.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.item)}</td><td>${esc(e.category)}</td><td>${esc(db.members.find(m=>m.id===e.payer)?.name||"Unknown")}</td><td>${fmt(e.amount)}</td><td><button class="danger" onclick="removeExpense('${e.id}')">×</button></td></tr>`).join("")||'<tr><td colspan="6">No expenses recorded.</td></tr>'}</tbody></table></div>`;
+}
+function downloadViewText(filename,text){download(filename,text,"text/plain;charset=utf-8")}
+function whatsappText(text){
+  const url="https://wa.me/?text="+encodeURIComponent(text);
+  window.open(url,"_blank","noopener");
+}
+async function sendViewText(title,text){
+  if(navigator.share){try{await navigator.share({title,text})}catch(e){if(e.name!=="AbortError")alert("Could not open the share menu. Try WhatsApp or Download .txt.")}}
+  else if(navigator.clipboard?.writeText){try{await navigator.clipboard.writeText(text);alert("Text copied. Paste it into your SMS or messaging app.")}catch(e){downloadViewText("sabarimala-expenses.txt",text)}}
+  else downloadViewText("sabarimala-expenses.txt",text);
+}
+function showMemberContributions(memberId){
+  window.selectedMemberId=memberId;
+  const member=db.members.find(m=>m.id===memberId);
+  if(!member)return;
+  const entries=[...db.expenses].filter(e=>e.payer===memberId).sort((a,b)=>b.date.localeCompare(a.date));
+  const paid=total(entries);
+  $("memberDetailTitle").textContent=member.name+" – Contributions";
+  $("memberDetail").innerHTML=`<div class="row" style="margin-bottom:10px"><div><small class="muted">Total contributed</small><h2 style="margin:4px 0">${fmt(paid)}</h2></div><div><small class="muted">Number of expenses</small><h2 style="margin:4px 0">${entries.length}</h2></div></div><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Expense</th><th>Category</th><th>Amount</th></tr></thead><tbody>${entries.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.item)}${e.remarks?'<br><small class="muted">'+esc(e.remarks)+'</small>':''}</td><td>${esc(e.category)}</td><td>${fmt(e.amount)}</td></tr>`).join("")||'<tr><td colspan="4">This member has not paid any expenses yet.</td></tr>'}</tbody></table></div>`;
+}
+function removeExpense(id){if(confirm("Delete this expense?")){db.expenses=db.expenses.filter(e=>e.id!==id);save()}}
+function removeMember(id){if(db.expenses.some(e=>e.payer===id))return alert("This member has expenses. Keep the member to preserve the payment report.");if(confirm("Remove member?")){db.members=db.members.filter(m=>m.id!==id);save()}}
+function download(name,content,type){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$("backup").onclick=()=>download("sabarimala-backup.json",JSON.stringify(db,null,2),"application/json");
+$("csv").onclick=()=>{let rows=[["Date","Expense","Category","Paid by","Amount","Remarks"],...db.expenses.map(e=>[e.date,e.item,e.category,db.members.find(m=>m.id===e.payer)?.name||"",e.amount,e.remarks||""])];download("sabarimala-expenses.csv",rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv")};
+$("excel").onclick=()=>{
+  if(!window.XLSX){alert("Excel export library could not load. Check your internet connection, refresh the page, and try again.");return}
+  try{
+    const wb=XLSX.utils.book_new();
+    const expenseRows=[["Date","Expense","Category","Paid by","Amount (INR)","Remarks"],
+      ...db.expenses.map(e=>[e.date,e.item,e.category,db.members.find(m=>m.id===e.payer)?.name||"Removed member",Number(e.amount),e.remarks||""])];
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(expenseRows),"Expenses");
+    const totalAmount=total(db.expenses), share=db.members.length?totalAmount/db.members.length:0;
+    const memberRows=[["Member","Paid (INR)","Equal share (INR)","Net balance (INR)"],
+      ...db.members.map(m=>{const paid=total(db.expenses.filter(e=>e.payer===m.id));return [m.name,paid,share,paid-share]})];
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(memberRows),"Member Summary");
+    const catTotals=group(db.expenses,"category");
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Category","Total (INR)"],...Object.entries(catTotals)]),"Category Summary");
+    const itemTotals=group(db.expenses,"item");
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([["Expense","Total (INR)"],...Object.entries(itemTotals)]),"Item Summary");
+    XLSX.writeFile(wb,"sabarimala-expense-report.xlsx");
+  }catch(err){console.error(err);alert("Excel export failed: "+(err.message||"Unknown error"))}
+};
+$("restore").onchange=async ev=>{let f=ev.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.members)||!Array.isArray(x.expenses))throw Error();if(confirm("Replace current data with this backup?")){db=x;save();alert("Backup restored.")}}catch(e){alert("Invalid backup file.")}ev.target.value=""};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.tab))});
+document.querySelectorAll(".viewMode").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".viewMode").forEach(x=>x.classList.toggle("active",x===b));
+  document.querySelectorAll(".viewPanel").forEach(x=>x.classList.toggle("hidden",x.id!==b.dataset.view));
+});
+$("viewMember").onchange=renderViewPanels;$("viewCategory").onchange=renderViewPanels;
+$("shareViewMember").onclick=()=>sendViewText("Member-wise expenses",memberViewText($("viewMember").value));
+$("whatsappViewMember").onclick=()=>whatsappText(memberViewText($("viewMember").value));
+$("downloadViewMember").onclick=()=>downloadViewText("member-expenses.txt",memberViewText($("viewMember").value));
+$("shareViewCategory").onclick=()=>sendViewText("Category-wise expenses",categoryViewText($("viewCategory").value));
+$("whatsappViewCategory").onclick=()=>whatsappText(categoryViewText($("viewCategory").value));
+$("downloadViewCategory").onclick=()=>downloadViewText("category-expenses.txt",categoryViewText($("viewCategory").value));
+$("shareAllExpenses").onclick=()=>sendViewText("All Sabarimala expenses",allExpensesText());
+$("whatsappAllExpenses").onclick=()=>whatsappText(allExpensesText());
+$("downloadAllExpenses").onclick=()=>downloadViewText("all-sabarimala-expenses.txt",allExpensesText());
+$("addMember").onclick=addMember;$("addExpense").onclick=addExpense;
+$("googleClientId").value=localStorage.getItem("sabarimala_google_client_id")||"";
+$("connectDrive").onclick=()=>{if(initGoogleAuth())tokenClient.requestAccessToken({prompt:"consent"})};
+$("driveBackup").onclick=async()=>{try{await uploadDriveBackup();alert("Google Drive backup completed.")}catch(err){driveStatus(err.message);alert(err.message)}};
+$("disconnectDrive").onclick=()=>{if(driveToken&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(driveToken,()=>{});driveToken=null;autoBackupEnabled=false;setDriveConnected(false);driveStatus("Disconnected. Your local data is unchanged.")};
+$("category").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");$("date").value=new Date().toISOString().slice(0,10);render();
+if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("Offline support could not be enabled:",err)));
+}
+</script></body></html>
