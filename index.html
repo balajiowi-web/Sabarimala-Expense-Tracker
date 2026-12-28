@@ -2,14 +2,22 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#38210e"><meta name="description" content="Offline-capable Sabarimala Yatra expense tracker"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sabarimala"><title>Sabarimala Yatra Expense Tracker</title>
 <style>
 :root{--bg:#f5f5ef;--card:#fff;--ink:#25251f;--muted:#73736a;--line:#e7e5da;--accent:#8a4c13;--green:#246b45;--red:#a43d32}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}header{background:linear-gradient(125deg,#38210e,#8a4c13);color:white;padding:24px 16px}.wrap{max-width:1000px;margin:auto;padding:0 15px}h1{font-size:23px;margin:0}header p{margin:6px 0 0;color:#f2ddc7}main{padding:17px 0 40px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card,.stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:13px}.stat small{display:block;color:var(--muted)}.stat b{font-size:21px;display:block;margin-top:5px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 14px}.tabs button{background:#e8e4d9;color:#443b30}.tabs button.active,button{background:var(--accent);color:#fff}button{border:0;border-radius:9px;padding:10px 13px;font:inherit;font-weight:650;cursor:pointer}button.secondary{background:#eeeae0;color:#4a3c2b}button.danger{background:#f5e7e4;color:var(--red)}input,select{width:100%;padding:10px;border:1px solid #d9d7ce;border-radius:9px;font:inherit;background:white;color:var(--ink)}label{display:block;color:var(--muted);font-size:13px;margin:9px 0 5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.muted{font-size:13px;color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted)}td:last-child,th:last-child{text-align:right}.hidden{display:none}.pill{display:inline-block;background:#f1eadf;color:#75420f;border-radius:30px;padding:3px 8px;font-size:12px}.bar{height:7px;background:#eeeae0;border-radius:8px;overflow:hidden}.bar span{display:block;height:100%;background:#b77a36}.empty{color:var(--muted);padding:12px 0}.filters{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:10px 0}.receipt-link{font-size:12px}@media(max-width:700px){.filters{grid-template-columns:1fr 1fr}}@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.fields{grid-template-columns:1fr}header h1{font-size:20px}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}header{background:linear-gradient(125deg,#38210e,#8a4c13);color:white;padding:24px 16px}.wrap{max-width:1000px;margin:auto;padding:0 15px}h1{font-size:23px;margin:0}header p{margin:6px 0 0;color:#f2ddc7}main{padding:17px 0 40px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card,.stat{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px;margin-bottom:13px}.stat small{display:block;color:var(--muted)}.stat b{font-size:21px;display:block;margin-top:5px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 14px}.tabs button{background:#e8e4d9;color:#443b30}.tabs button.active,button{background:var(--accent);color:#fff}button{border:0;border-radius:9px;padding:10px 13px;font:inherit;font-weight:650;cursor:pointer}button.secondary{background:#eeeae0;color:#4a3c2b}button.danger{background:#f5e7e4;color:var(--red)}input,select{width:100%;padding:10px;border:1px solid #d9d7ce;border-radius:9px;font:inherit;background:white;color:var(--ink)}label{display:block;color:var(--muted);font-size:13px;margin:9px 0 5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.muted{font-size:13px;color:var(--muted)}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted)}td:last-child,th:last-child{text-align:right}.hidden{display:none}.pill{display:inline-block;background:#f1eadf;color:#75420f;border-radius:30px;padding:3px 8px;font-size:12px}.bar{height:7px;background:#eeeae0;border-radius:8px;overflow:hidden}.bar span{display:block;height:100%;background:#b77a36}.empty{color:var(--muted);padding:12px 0}.filters{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:10px 0}.receipt-link{font-size:12px}@media(max-width:700px){.filters{grid-template-columns:1fr 1fr}}.quick-card{border:2px solid #d7b27d;background:#fffdf8}.quick-entry-row{align-items:stretch}.quick-entry-row input{font-size:18px;font-weight:600;min-width:0}.quick-entry-row button{flex:0 0 auto}.quick-preview{margin-top:10px;line-height:1.6}.quick-preview.ready{color:var(--green);font-weight:600}.quick-preview.error{color:var(--red)}.quick-category{max-width:360px;margin-top:8px}@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.fields{grid-template-columns:1fr}header h1{font-size:20px}.quick-entry-row{flex-direction:column}.quick-entry-row button{width:100%}}
 </style></head><body>
 <header><div class="wrap"><h1>🙏 Swamiye Saranam Ayyappa</h1><p>Sabarimala Yatra · Simple Expense Tracker</p></div></header>
 <main class="wrap">
 <div class="stats"><div class="stat"><small>Total expenses</small><b id="total">₹0</b></div><div class="stat"><small>Members</small><b id="memberCount">0</b></div><div class="stat"><small>Transactions</small><b id="txCount">0</b></div><div class="stat"><small>Equal share / member</small><b id="share">₹0</b></div></div>
 <div class="tabs"><button class="active" data-tab="dashboard">Dashboard</button><button data-tab="add">Add expense</button><button data-tab="members">Members</button><button data-tab="reports">Reports</button><button data-tab="view">View</button></div>
 <section id="dashboard" class="tab"><div class="grid2"><div class="card"><h3>Member-wise expense summary</h3><div id="memberSummary"></div></div><div class="card"><h3 id="memberDetailTitle">Member contributions</h3><div id="memberDetail"><p class="muted">Select a member above to view only the expenses paid by that member.</p></div></div><div class="card"><h3>Category-wise expense</h3><div id="categorySummary"></div></div></div><div class="card"><h3>Settlement summary</h3><p class="muted">Based on equal sharing across all listed members. Positive means the member should receive; negative means the member owes.</p><div id="settlement"></div></div></section>
-<section id="add" class="tab hidden"><div class="card"><h2>Add an expense</h2><div class="fields"><div><label>Paid by</label><select id="payer"></select></div><div><label>Expense name</label><input id="item" placeholder="e.g. Petrol, Neyyabhishekam"></div><div><label>Category</label><select id="category"></select></div><div><label>Amount (₹)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00"></div><div><label>Date</label><input id="date" type="date"></div><div><label>Remarks (optional)</label><input id="remarks" placeholder="Additional details"></div><div><label>Receipt photo (optional)</label><input id="receipt" type="file" accept="image/*"></div></div><p class="muted">Receipt images are stored on this device with the expense. Use small images to avoid filling browser storage.</p><div class="row" style="margin-top:14px"><button id="addExpense">Save expense</button><button id="cancelEdit" class="secondary hidden" type="button">Cancel edit</button></div><p id="editModeNote" class="muted hidden">Editing an existing expense. Leave the receipt field empty to keep its current receipt.</p></div></section>
+<section id="add" class="tab hidden">
+<div class="card quick-card">
+<h2>⚡ Quick Add</h2>
+<p class="muted">Type: <b>Member amount description</b> — for example, <b>Rajesh 100 ghee</b>. Press Enter or tap Add expense.</p>
+<div class="row quick-entry-row"><input id="quickEntry" type="text" autocomplete="off" placeholder="e.g. Rajesh 100 ghee" aria-label="Quick expense entry"><button id="quickAddButton" type="button" disabled>Add expense</button></div>
+<div id="quickPreview" class="quick-preview muted" aria-live="polite">Enter a member, amount and expense description.</div>
+<div id="quickCategoryWrap" class="quick-category hidden"><label for="quickCategory">Category (auto-selected; change if needed)</label><select id="quickCategory"></select></div>
+</div>
+<div class="card"><h2>Add an expense</h2><div class="fields"><div><label>Paid by</label><select id="payer"></select></div><div><label>Expense name</label><input id="item" placeholder="e.g. Petrol, Neyyabhishekam"></div><div><label>Category</label><select id="category"></select></div><div><label>Amount (₹)</label><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00"></div><div><label>Date</label><input id="date" type="date"></div><div><label>Remarks (optional)</label><input id="remarks" placeholder="Additional details"></div><div><label>Receipt photo (optional)</label><input id="receipt" type="file" accept="image/*"></div></div><p class="muted">Receipt images are stored on this device with the expense. Use small images to avoid filling browser storage.</p><div class="row" style="margin-top:14px"><button id="addExpense">Save expense</button><button id="cancelEdit" class="secondary hidden" type="button">Cancel edit</button></div><p id="editModeNote" class="muted hidden">Editing an existing expense. Leave the receipt field empty to keep its current receipt.</p></div></section>
 <section id="members" class="tab hidden"><div class="card"><h2>Add group members</h2><div class="row"><div><label>Member name</label><input id="memberName" placeholder="Enter member name"></div><div style="flex:0 0 auto"><label>&nbsp;</label><button id="addMember">Add member</button></div></div><div id="memberList"></div></div><div class="card"><h3>Record advance contribution</h3><p class="muted">Record money paid by a member into the common pilgrimage fund. It is counted as that member’s contribution during settlement.</p><div class="fields"><div><label>Received from</label><select id="advanceMember"></select></div><div><label>Advance amount (₹)</label><input id="advanceAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></div><div><label>Date</label><input id="advanceDate" type="date"></div><div><label>Remarks</label><input id="advanceRemarks" placeholder="Cash, UPI, etc."></div></div><button id="addAdvance" style="margin-top:12px">Save advance</button><div id="advanceSummary" style="margin-top:12px"></div></div></section>
 <section id="reports" class="tab hidden"><div class="grid2"><div class="card"><h3>Item-wise totals</h3><div id="itemReport"></div></div><div class="card"><h3>Category-wise totals</h3><div id="categoryReport"></div></div></div><div class="card"><h3>Report overview</h3><div id="reportOverview"></div><div class="row" style="margin-top:10px"><button id="shareReport" class="secondary">Share report</button><button id="downloadReport" class="secondary">Download report .txt</button></div></div><div class="card"><h3>Daily expense report</h3><div id="dailyReport"></div></div><div class="card"><h3>Backup and export</h3><p class="muted">Keep a JSON copy on your device, or back it up to your Google Drive.</p><div class="row"><button id="backup" class="secondary">Download JSON</button><button id="csv" class="secondary">Export CSV</button><button id="excel" class="secondary">Download Excel</button><label class="secondary" style="padding:10px;border-radius:9px;cursor:pointer;text-align:center">Restore JSON<input id="restore" type="file" accept=".json" style="display:none"></label></div></div>
 <div class="card"><h3>Google Drive backup</h3>
@@ -17,7 +25,7 @@
 <label>Google OAuth Client ID</label><input id="googleClientId" placeholder="Paste your Google OAuth Client ID">
 <div class="row" style="margin-top:10px"><button id="connectDrive">Connect Google Drive</button><button id="driveBackup" class="secondary" disabled>Back up now</button><button id="driveRestore" class="secondary" disabled>Restore from Google Drive</button><button id="disconnectDrive" class="secondary">Disconnect</button></div>
 <p id="driveStatus" class="muted" style="margin-top:10px">Google Drive is not connected.</p>
-<p class="muted">The backup is saved as <b>sabarimala-yatra-backup.json</b> in your Google Drive. Automatic backup runs after a new expense is saved while Google Drive access is active.</p>
+<p class="muted">The backup is saved as <b>sabarimala-yatra-backup.json</b> in your Google Drive. Every saved entry is queued locally. It uploads immediately when online and Google Drive is connected, or automatically when internet returns while the app remains open. If Google asks you to reconnect, tap Reconnect Google Drive; pending changes are retained.</p>
 </div></section>
 <section id="view" class="tab hidden">
 <div class="card"><h2>View expenses</h2><p class="muted">Choose what you want to review and share.</p>
@@ -42,7 +50,8 @@ const KEY="sabarimala_simple_v1",CATS=["Pooja & Offerings","Temple Donations","A
 let db=JSON.parse(localStorage.getItem(KEY)||'{"members":[],"expenses":[]}');
 db.advances=Array.isArray(db.advances)?db.advances:[];db.settlements=Array.isArray(db.settlements)?db.settlements:[];let editingExpenseId=null;
 const DRIVE_FILE_NAME="sabarimala-yatra-backup.json";
-let driveToken=null, tokenClient=null, driveReady=false, autoBackupEnabled=false;
+const DRIVE_PENDING_KEY="sabarimala_drive_backup_pending_v1";
+let driveToken=null, tokenClient=null, driveReady=false, driveUploadInFlight=false, driveUploadAgain=false;
 const $=id=>document.getElementById(id),fmt=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
 function driveStatus(msg){$("driveStatus").textContent=msg}
 function setDriveConnected(connected){
@@ -61,10 +70,14 @@ function initGoogleAuth(){
     scope:"https://www.googleapis.com/auth/drive.file",
     callback:async response=>{
       if(response.error){driveToken=null;setDriveConnected(false);driveStatus("Google authorization failed: "+response.error);return}
-      driveToken=response.access_token;setDriveConnected(true);autoBackupEnabled=true;
-      // Do not upload automatically on connection: that could overwrite a cloud
-      // backup before the user has a chance to restore it onto this device.
-      driveStatus("Google Drive connected. Choose Back up now or Restore from Google Drive.");
+      driveToken=response.access_token;setDriveConnected(true);
+      if(localStorage.getItem(DRIVE_PENDING_KEY)==="1"){
+        const uploadPending=confirm("Google Drive is connected. This device has changes waiting to be backed up. Upload them now and update the existing Drive backup? Choose Cancel if you want to restore the Drive backup onto this device first.");
+        if(uploadPending) automaticDriveBackup();
+        else driveStatus("Google Drive connected. Local changes are still pending. You can restore from Drive or choose Back up now when ready.");
+      }else{
+        driveStatus("Google Drive connected. Automatic backup is ready for new entries.");
+      }
     }
   });
   return true;
@@ -74,9 +87,9 @@ async function driveRequest(url,options={}){
   if(!response.ok){let msg=await response.text();throw new Error("Google Drive error ("+response.status+"): "+msg.slice(0,180))}
   return response.status===204?null:response.json();
 }
-async function uploadDriveBackup(){
+async function uploadDriveBackup(contentOverride){
   if(!driveToken)throw new Error("Connect Google Drive first.");
-  const content=JSON.stringify(db,null,2);
+  const content=contentOverride||JSON.stringify(db,null,2);
   const q=encodeURIComponent("name='"+DRIVE_FILE_NAME+"' and trashed=false");
   const found=await driveRequest("https://www.googleapis.com/drive/v3/files?q="+q+"&spaces=drive&fields=files(id,name)");
   const file=found.files?.[0];
@@ -93,7 +106,9 @@ async function uploadDriveBackup(){
     if(!r.ok)throw new Error("Could not create Drive backup ("+r.status+").");
     result=await r.json();
   }
-  driveStatus("Last backup to Google Drive: "+new Date().toLocaleString()+".");
+  const backedUpAt=new Date().toLocaleString();
+  localStorage.setItem("sabarimala_drive_last_backup",backedUpAt);
+  driveStatus("Backed up to Google Drive: "+backedUpAt+".");
   return result;
 }
 function normalizeBackupData(value){
@@ -110,6 +125,7 @@ function applyRestoredData(restored,sourceLabel){
   try{
     localStorage.setItem(KEY,JSON.stringify(restored));
     db=restored;
+    localStorage.removeItem(DRIVE_PENDING_KEY);
     render();
     driveStatus(sourceLabel+" restored successfully.");
     return true;
@@ -141,9 +157,51 @@ async function restoreDriveBackup(){
   alert("Google Drive backup restored successfully.");
 }
 async function automaticDriveBackup(){
-  if(!autoBackupEnabled||!driveToken)return;
-  try{await uploadDriveBackup()}catch(err){driveStatus("Expense saved locally, but automatic Drive backup failed. Use Back up now after reconnecting.")}
+  // Queue first so an offline save is never mistaken for a completed cloud backup.
+  localStorage.setItem(DRIVE_PENDING_KEY,"1");
+  if(!navigator.onLine){driveStatus("Saved on this device. Backup pending until internet returns.");return}
+  if(!driveToken){driveStatus("Saved on this device. Backup pending—connect or reconnect Google Drive to upload.");return}
+  if(driveUploadInFlight){driveUploadAgain=true;return}
+  driveUploadInFlight=true;
+  try{
+    do{
+      driveUploadAgain=false;
+      const snapshot=JSON.stringify(db,null,2);
+      await uploadDriveBackup(snapshot);
+      if(!driveUploadAgain) localStorage.removeItem(DRIVE_PENDING_KEY);
+    }while(driveUploadAgain);
+  }catch(err){
+    localStorage.setItem(DRIVE_PENDING_KEY,"1");
+    const message=(err&&err.message)||"Unknown error";
+    if(message.includes("(401)")||message.includes("(403)")){
+      driveToken=null;setDriveConnected(false);
+      driveStatus("Saved on this device. Google authorization needs renewal. Tap Reconnect Google Drive; your backup is pending.");
+    }else{
+      driveStatus("Saved on this device, but Drive upload failed. Backup remains pending: "+message);
+    }
+  }finally{
+    driveUploadInFlight=false;
+    if(driveUploadAgain&&navigator.onLine&&driveToken) automaticDriveBackup();
+  }
 }
+async function manualDriveBackup(){
+  if(!driveToken)throw new Error("Connect Google Drive first.");
+  localStorage.setItem(DRIVE_PENDING_KEY,"1");
+  await automaticDriveBackup();
+  if(localStorage.getItem(DRIVE_PENDING_KEY)!=="1") alert("Google Drive backup completed.");
+}
+window.addEventListener("offline",()=>{
+  if(localStorage.getItem(DRIVE_PENDING_KEY)==="1") driveStatus("Offline. Local changes are safe on this device; Drive backup is pending.");
+});
+window.addEventListener("online",()=>{
+  if(localStorage.getItem(DRIVE_PENDING_KEY)==="1"){
+    if(driveToken) automaticDriveBackup();
+    else driveStatus("Internet restored. Local changes are waiting for Google Drive. Tap Reconnect Google Drive to upload.");
+  }
+});
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden&&navigator.onLine&&driveToken&&localStorage.getItem(DRIVE_PENDING_KEY)==="1") automaticDriveBackup();
+});
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(db));render();automaticDriveBackup()}catch(e){alert("Could not save. Your browser storage may be full. Download a JSON backup and reduce receipt photo sizes.");throw e}}
 function total(a){return a.reduce((s,x)=>s+Number(x.amount),0)}
@@ -158,6 +216,59 @@ async function readReceipt(file){
     img.onload=()=>{try{const max=1400,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL("image/jpeg",.72))}catch(e){reject(e)}finally{URL.revokeObjectURL(url)}};
     img.onerror=()=>{URL.revokeObjectURL(url);reject(Error("Could not read this receipt image."))};img.src=url;
   });
+}
+function inferQuickCategory(description){
+  const text=String(description||"").toLowerCase();
+  const rules=[
+    ["Pooja & Offerings",/\b(ghee|neyy?abhishekam|camphor|karpooram|agarbathi|incense|coconut|coconuts|flowers?|pooja|puja|archana|vilakku|oil lamp)\b/],
+    ["Temple Donations",/\b(donation|kanikka|hundi|dakshina|offering)\b/],
+    ["Annadhanam",/\b(annadhanam|annadanam|food donation|meal donation)\b/],
+    ["Irumudi",/\b(irumudi|kettunira|kettu nir[a]?|ghee coconut)\b/],
+    ["Accommodation",/\b(room|lodge|hotel|stay|dormitory|accommodation)\b/],
+    ["Medical",/\b(medicine|medical|doctor|tablet|clinic|hospital|first aid)\b/],
+    ["Parking & Toll",/\b(parking|toll|fastag)\b/],
+    ["Travel",/\b(petrol|diesel|fuel|bus|train|ticket|taxi|cab|auto|uber|ola|flight|travel)\b/],
+    ["Food & Refreshments",/\b(food|breakfast|lunch|dinner|tea|coffee|snack|water|juice|meals|restaurant|hotel food)\b/],
+    ["Pilgrimage Supplies",/\b(towel|blanket|bedsheet|bag|torch|batter(y|ies)|slipper|chappal|mala|dress|clothes|soap)\b/]
+  ];
+  for(const [category,pattern] of rules)if(pattern.test(text))return category;
+  return "Miscellaneous";
+}
+function parseQuickEntry(raw){
+  const input=String(raw||"").trim();
+  if(!input)return {error:"Type a member name, amount and description."};
+  if(!db.members.length)return {error:"Add group members first."};
+  const lower=input.toLocaleLowerCase();
+  const member=[...db.members].sort((a,b)=>b.name.length-a.name.length).find(m=>{
+    const n=m.name.trim().toLocaleLowerCase();
+    return lower===n || lower.startsWith(n+" ") || lower.startsWith(n+"\t");
+  });
+  if(!member)return {error:"Member not recognised. Start with an existing member name, e.g. Rajesh 100 ghee."};
+  let rest=input.slice(member.name.length).trim();
+  const amountMatch=rest.match(/(?:₹\s*)?([0-9]+(?:,[0-9]{3})*(?:\.[0-9]{1,2})?)/);
+  if(!amountMatch)return {error:"Amount not found. Example: Rajesh 100 ghee."};
+  const amount=Number(amountMatch[1].replace(/,/g,""));
+  if(!(amount>0)&&Number.isFinite(amount))return {error:"Enter an amount greater than zero."};
+  if(!Number.isFinite(amount)||amount<=0)return {error:"Enter a valid amount greater than zero."};
+  const description=(rest.slice(0,amountMatch.index)+" "+rest.slice(amountMatch.index+amountMatch[0].length)).replace(/[₹,]/g," ").replace(/\s+/g," ").trim();
+  if(!description)return {error:"Expense description is missing. Example: Rajesh 100 ghee."};
+  return {member,amount,description,category:inferQuickCategory(description)};
+}
+function updateQuickPreview(){
+  const parsed=parseQuickEntry($("quickEntry").value),preview=$("quickPreview"),button=$("quickAddButton"),wrap=$("quickCategoryWrap");
+  if(parsed.error){preview.className="quick-preview "+($("quickEntry").value.trim()?"error":"muted");preview.textContent=parsed.error;button.disabled=true;wrap.classList.add("hidden");return}
+  $("quickCategory").value=parsed.category;
+  preview.className="quick-preview ready";
+  preview.textContent=`Member: ${parsed.member.name} · Amount: ${fmt(parsed.amount)} · Description: ${parsed.description} · Category: ${parsed.category}`;
+  button.disabled=false;wrap.classList.remove("hidden");
+}
+function quickAddExpense(){
+  const parsed=parseQuickEntry($("quickEntry").value);
+  if(parsed.error){updateQuickPreview();return alert(parsed.error)}
+  const category=$("quickCategory").value||parsed.category;
+  db.expenses.push({id:crypto.randomUUID(),payer:parsed.member.id,item:parsed.description,category,amount:parsed.amount,date:new Date().toISOString().slice(0,10),remarks:"",receipt:""});
+  $("quickEntry").value="";$("quickPreview").className="quick-preview muted";$("quickPreview").textContent="Expense added. Enter the next expense.";$("quickAddButton").disabled=true;$("quickCategoryWrap").classList.add("hidden");
+  save();
 }
 async function addExpense(){
   const payer=$("payer").value,item=$("item").value.trim(),amount=Number($("amount").value),date=$("date").value||new Date().toISOString().slice(0,10);
@@ -302,13 +413,13 @@ $("downloadViewCategory").onclick=()=>downloadViewText("category-expenses.txt",c
 $("shareAllExpenses").onclick=()=>sendViewText("All Sabarimala expenses",allExpensesText());
 $("whatsappAllExpenses").onclick=()=>whatsappText(allExpensesText());
 $("downloadAllExpenses").onclick=()=>downloadViewText("all-sabarimala-expenses.txt",allExpensesText());
-$("addMember").onclick=addMember;$("addExpense").onclick=addExpense;$("cancelEdit").onclick=resetExpenseForm;$("shareReport").onclick=()=>sendViewText("Sabarimala expense report",reportText());$("downloadReport").onclick=()=>downloadViewText("sabarimala-expense-report.txt",reportText());$("addAdvance").onclick=addAdvance;$("advanceDate").value=new Date().toISOString().slice(0,10);["filterText","filterFrom","filterTo","filterMember","filterCategory"].forEach(id=>$(id).addEventListener(id==="filterText"?"input":"change",renderViewPanels));$("clearFilters").onclick=()=>{["filterText","filterFrom","filterTo"].forEach(id=>$(id).value="");$("filterMember").value=$("filterCategory").value="";renderViewPanels()};
+$("addMember").onclick=addMember;$("quickEntry").addEventListener("input",updateQuickPreview);$("quickEntry").addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();if(!$("quickAddButton").disabled)quickAddExpense()}});$("quickAddButton").onclick=quickAddExpense;$("addExpense").onclick=addExpense;$("cancelEdit").onclick=resetExpenseForm;$("shareReport").onclick=()=>sendViewText("Sabarimala expense report",reportText());$("downloadReport").onclick=()=>downloadViewText("sabarimala-expense-report.txt",reportText());$("addAdvance").onclick=addAdvance;$("advanceDate").value=new Date().toISOString().slice(0,10);["filterText","filterFrom","filterTo","filterMember","filterCategory"].forEach(id=>$(id).addEventListener(id==="filterText"?"input":"change",renderViewPanels));$("clearFilters").onclick=()=>{["filterText","filterFrom","filterTo"].forEach(id=>$(id).value="");$("filterMember").value=$("filterCategory").value="";renderViewPanels()};
 $("googleClientId").value=localStorage.getItem("sabarimala_google_client_id")||"";
 $("connectDrive").onclick=()=>{if(initGoogleAuth())tokenClient.requestAccessToken({prompt:"consent"})};
-$("driveBackup").onclick=async()=>{try{await uploadDriveBackup();alert("Google Drive backup completed.")}catch(err){driveStatus(err.message);alert(err.message)}};
+$("driveBackup").onclick=async()=>{try{await manualDriveBackup()}catch(err){driveStatus(err.message);alert(err.message)}};
 $("driveRestore").onclick=async()=>{try{await restoreDriveBackup()}catch(err){driveStatus("Restore failed: "+err.message);alert("Restore failed: "+err.message)}};
 $("disconnectDrive").onclick=()=>{if(driveToken&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(driveToken,()=>{});driveToken=null;autoBackupEnabled=false;setDriveConnected(false);driveStatus("Disconnected. Your local data is unchanged.")};
-$("category").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");$("date").value=new Date().toISOString().slice(0,10);render();
+$("category").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");$("quickCategory").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");$("date").value=new Date().toISOString().slice(0,10);render();
 if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
   window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("Offline support could not be enabled:",err)));
 }
