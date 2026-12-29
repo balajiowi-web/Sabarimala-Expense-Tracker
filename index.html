@@ -898,7 +898,30 @@ function printViewStatement(title,rows){
   const win=window.open("","_blank");if(!win){alert("Allow pop-ups for this site to print or save the statement.");return;}
   const amount=rows.reduce((n,e)=>n+Number(e.amount||0),0);
   const body=rows.map(e=>`<tr><td>${esc(e.date||"")}</td><td>${esc(e.item||"")}${e.remarks?`<small>${esc(e.remarks)}</small>`:""}</td><td>${esc(e.category||"Miscellaneous")}</td><td>${esc(e.paymentType||"—")}</td><td>${esc(db.members.find(m=>m.id===e.payer)?.name||"Unknown")}</td><td class="num">${fmt(e.amount)}</td></tr>`).join("");
-  win.document.write(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>body{font:14px Arial,sans-serif;color:#222;margin:24px}h1{font-size:21px;color:#563315;margin:0 0 5px}h2{font-size:16px;margin:20px 0 8px}.sub{color:#666;margin-bottom:18px}.summary{display:flex;gap:20px;margin:14px 0;padding:12px;background:#f4f0e8;border:1px solid #d8cbb8}.summary b{font-size:18px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #aaa;padding:7px;text-align:left;vertical-align:top}th{background:#dce8f2;color:#17324a}tbody tr:nth-child(even){background:#f5f8fb}.num{text-align:right;white-space:nowrap}small{display:block;color:#666;margin-top:3px}tfoot th{background:#e8f1e8}.foot{text-align:center;margin-top:24px;font-weight:bold;color:#704313}@page{size:A4 landscape;margin:12mm}@media print{body{margin:0}.summary{break-inside:avoid}thead{display:table-header-group}tr{break-inside:avoid}}</style></head><body><h1>Sabarimala Yatra Expense Tracker</h1><div class="sub">${esc(title)} · Generated ${new Date().toLocaleDateString()}</div><div class="summary"><div><small>Total transactions</small><b>${rows.length}</b></div><div><small>Total amount</small><b>${fmt(amount)}</b></div></div><table><thead><tr><th>Date</th><th>Expense / Remarks</th><th>Category</th><th>Payment type</th><th>Paid by</th><th class="num">Amount</th></tr></thead><tbody>${body||'<tr><td colspan="6">No expenses found.</td></tr>'}</tbody><tfoot><tr><th colspan="5">TOTAL</th><th class="num">${fmt(amount)}</th></tr></tfoot></table><div class="foot">Swamiye Saranam Ayyappa</div><script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script></body></html>`);win.document.close();
+  win.document.write(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)}</title><style>body{font:14px Arial,sans-serif;color:#222;margin:24px}h1{font-size:21px;color:#563315;margin:0 0 5px}h2{font-size:16px;margin:20px 0 8px}.sub{color:#666;margin-bottom:18px}.summary{display:flex;gap:20px;margin:14px 0;padding:12px;background:#f4f0e8;border:1px solid #d8cbb8}.summary b{font-size:18px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #aaa;padding:7px;text-align:left;vertical-align:top}th{background:#dce8f2;color:#17324a}tbody tr:nth-child(even){background:#f5f8fb}.num{text-align:right;white-space:nowrap}small{display:block;color:#666;margin-top:3px}tfoot th{background:#e8f1e8}.foot{text-align:center;margin-top:24px;font-weight:bold;color:#704313}@page{size:A4 landscape;margin:12mm}@media print{body{margin:0}.summary{break-inside:avoid}thead{display:table-header-group}tr{break-inside:avoid}}
+/* v46: Advance Received tab mobile fit */
+@media(max-width:700px){
+  #advances{width:100%;max-width:100%;min-width:0;overflow:hidden}
+  #advances>.card{width:100%;max-width:100%;min-width:0;padding:13px 11px;overflow:hidden}
+  #advances h2,#advances h3{font-size:18px;line-height:1.3;overflow-wrap:anywhere}
+  #advances> .card > p{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+  #advances .fields{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%;min-width:0}
+  #advances .fields>div{min-width:0;width:100%;max-width:100%}
+  #advances input,#advances select{width:100%;min-width:0;max-width:100%;font-size:15px}
+  #advances #addAdvance,#advances #closeAdvanceReceived{width:100%;max-width:100%;white-space:normal;line-height:1.3}
+  #advances #advanceSummary{width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere}
+  #advances #advanceSummary>div{width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  #advances #advanceSummary table{display:table;width:max-content;min-width:100%;max-width:none;white-space:nowrap;font-size:12px}
+  #advances #advanceSummary th,#advances #advanceSummary td{padding:8px 6px;vertical-align:middle}
+  #advances #advanceSummary td:last-child{white-space:nowrap}
+  #advances #advanceSummary td button{min-height:36px;padding:7px 9px;font-size:12px;display:inline-block;width:auto}
+}
+@media(max-width:380px){
+  #advances>.card{padding:11px 9px}
+  #advances #advanceSummary table{font-size:11px}
+  #advances #advanceSummary th,#advances #advanceSummary td{padding:7px 5px}
+}
+</style></head><body><h1>Sabarimala Yatra Expense Tracker</h1><div class="sub">${esc(title)} · Generated ${new Date().toLocaleDateString()}</div><div class="summary"><div><small>Total transactions</small><b>${rows.length}</b></div><div><small>Total amount</small><b>${fmt(amount)}</b></div></div><table><thead><tr><th>Date</th><th>Expense / Remarks</th><th>Category</th><th>Payment type</th><th>Paid by</th><th class="num">Amount</th></tr></thead><tbody>${body||'<tr><td colspan="6">No expenses found.</td></tr>'}</tbody><tfoot><tr><th colspan="5">TOTAL</th><th class="num">${fmt(amount)}</th></tr></tfoot></table><div class="foot">Swamiye Saranam Ayyappa</div><script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script></body></html>`);win.document.close();
 }
 function renderViewPanels(){
   const memberSelect=$("viewMember"),categorySelect=$("viewCategory");
