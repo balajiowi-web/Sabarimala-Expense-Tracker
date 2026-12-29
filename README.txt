@@ -144,8 +144,28 @@ Version 26 update:
 - Clicking Petrol matches Petrol, petrol, PETROL, and other capitalization variants across all members.
 - Service-worker cache bumped to v26.
 
+Version 27 is based directly on the v26 application. The only application change is a hardened Add Member routine with a browser-compatible ID fallback, duplicate-name validation, storage verification, and resilient list refresh. The service-worker cache was advanced to v27.
+\nVersion 28 navigation update: member, category and expense links open the View results tab and scroll it into view automatically.\n
+Version 29 QA fixes: restored the missing filtered-results navigation helper; fixed expense-name whitespace normalization; member/category links now open the filtered All Expenses results screen; all new record IDs have a secure-context-compatible fallback.
 
-Version 27: Simplified View to one all-expenses list. Tapping a member, category, or expense name applies one filter only; no nested/sub-filters. Expense-name matching is case-insensitive.
+QA review notes (v29): repaired missing filtered-results navigation function; corrected whitespace normalization in item filters; member/category/item links now navigate to the All Expenses results and scroll into view; member/category selections clear prior filters; added category auto-selection to the detailed Add Expense form; added ID fallback for expense, quick-add, advance and settlement records; checked static DOM IDs, manifest, service-worker asset list, and JavaScript syntax.
+View layout: consolidated to one All Expenses results screen; the separate Member-wise and Category-wise sub-view controls are hidden. Tapping member, category or expense links applies the corresponding filter and opens the results directly.
+
+VERSION 30 - VISUAL DASHBOARD UPDATE
+- Reworked the Dashboard into visual panels for member balances, the 10 most recent expenses, and advance received.
+- Member balances show paid plus advances, equal share, and net balance per member.
+- Removed the category summary from the Dashboard only; category data and reporting elsewhere in the app are unchanged.
+- Kept Quick Add, member details, advance entry, expense records, settlement, reports, backup/restore, and all existing data structures.
+- Preserved localStorage key sabarimala_simple_v1. Existing expense and member data remain in the same browser storage.
+- Service worker cache updated to sabarimala-pwa-v30.
 
 
-Version 28 update: Petrol, petrol, PETROL and other capitalization variants automatically select the Travel category in the Add Expense form. Diesel and fuel are also classified as Travel. The category is applied again when saving to ensure the correct classification.
+Release v31 (29 Dec 2026)
+- Fixed dashboard View all expenses navigation using a shared tab-navigation function.
+- Added a dashboard shortcut to open the full Add Expense form.
+- Kept Quick Add validation and save behaviour.
+- Improved mobile spacing, button tap targets, sticky navigation and horizontally scrollable summary tables.
+- Preserved localStorage key sabarimala_simple_v1 and existing record format.
+
+
+Version 35 update: PDF summary reports now include the Ayyappa image at the top and use a two-column ledger layout (Description and Total). Transaction-count column removed.
