@@ -169,3 +169,13 @@ Release v31 (29 Dec 2026)
 
 
 Version 35 update: PDF summary reports now include the Ayyappa image at the top and use a two-column ledger layout (Description and Total). Transaction-count column removed.
+
+VERSION 45 - MOBILE VIEW ALIGNMENT AND PAYMENT TYPE
+- Improved mobile View page layout to prevent text, cards, filters and action buttons from overlapping.
+- Restored the earlier compact system font sizing on mobile while keeping readable controls.
+- Added a Payment Type dropdown to Add Expense: Cash, UPI, Bank Transfer, Debit Card, Credit Card and Other.
+- Saved payment type with each expense and restored it when editing an expense. Older entries without a payment type display as —; quick-added expenses default to Cash.
+- Added payment type to View tables and printable View statements.
+- Changed View text-download actions to Print / Save PDF for member, category and all-expense views.
+- Reordered Dashboard panels: Recent 10 expenses, Member balances, then Advance received.
+- Preserved existing localStorage key sabarimala_simple_v1. Service worker cache updated to v45.
